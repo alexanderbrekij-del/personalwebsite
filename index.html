@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alexander Breki Jónsson</title>
+<meta name="claude:search" content="Personal site and portfolio of Alexander Breki Jónsson, a Brooklyn entrepreneur building a Nordic outdoor bathhouse who also helps small businesses bring AI into their processes. Example work: a service agent for car dealers, a commercial-space finder, inbox triage, a payables forecast, automated month-end close in QuickBooks, a 3D coffee and ice cream truck concept, and Einfalt, a mortgage and car loan comparison for Iceland. Personal projects: Christmas video games, Sous, a children's book generator, a habit app and an adjustable grain shader.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sans:"Libre Franklin","Franklin Gothic","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --paper:#fbfbf8;--wall:#f1f0eb;--ink:#121212;--text:#121212;--soft:#3d3d3a;--dim:#73736e;--line:rgba(18,18,18,.13);--line2:rgba(18,18,18,.32);
+  --red:#d7261e;--green:#1e7a46;--accent:#121212;--ok:#121212;--warn:#73736e;--bad:#d7261e;--bar:#121212;--bg:#fbfbf8;--bg2:#fbfbf8;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:var(--paper)}
+svg{max-width:100%}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem)}
+.mono{font-family:var(--mono)}
+
+/* top bar */
+.nav{position:sticky;top:0;z-index:10;background:rgba(251,251,248,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;height:3.4rem}
+.nav .name{font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(1rem,3vw,2.2rem);font-size:.95rem}
+.nav a{text-decoration:none}
+.nav ul a:hover{text-decoration:underline}
+
+/* hero */
+.hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,7vw,5.5rem);border-bottom:1px solid var(--line)}
+.hero h1{margin:0 0 clamp(2rem,4vw,3rem);font:600 clamp(3rem,8.6vw,7.8rem)/.98 var(--sans);letter-spacing:-.045em;padding-top:.06em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.6rem,5vw,5rem);align-items:start;border-top:1px solid var(--ink);padding-top:1.2rem}
+.lead{max-width:30ch;margin:0;font:400 clamp(1.3rem,2.3vw,1.75rem)/1.3 var(--sans);letter-spacing:-.012em}
+.bio{list-style:none;margin:0;padding:0}
+.bio li{padding:.6rem 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:1rem;line-height:1.45}
+.bio li:first-child{padding-top:.2rem}
+.go{display:flex;flex-wrap:wrap;gap:.8rem 1.8rem;margin-top:2.4rem;align-items:center;font-size:1rem}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:500;text-decoration:none;padding:.85rem 1.25rem}
+.btn:hover{background:#000}
+.go .plain{text-decoration:underline}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr;gap:1.4rem}}
+@media (max-width:560px){
+.hero{padding-top:2.6rem}
+.hero h1{font-size:clamp(2.6rem,13.5vw,4rem);letter-spacing:-.04em;margin-bottom:1.6rem}
+.lead{font-size:1.22rem}
+.bio li{font-size:.95rem}
+.go{margin-top:1.8rem}
+.nav .wrap{height:3rem}
+.nav ul{gap:1rem;font-size:.9rem}
+}
+
+/* grain study plate */
+.plate{margin:.6rem 0 0}
+.plate .art{position:relative;aspect-ratio:4/3;background:#0b1622;overflow:hidden}
+.plate canvas,.plate .fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plate .fallback{background:radial-gradient(120% 80% at 30% 70%,#1f7fa3 0%,transparent 55%),radial-gradient(90% 70% at 80% 20%,#0f3f63 0%,transparent 60%),#03060a}
+
+/* sections */
+.sec{padding:clamp(3.5rem,8vw,7rem) 0}
+.sec.wall{background:var(--wall)}
+.sec-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:1rem clamp(1.5rem,4vw,3rem);border-top:1px solid var(--ink);padding-top:1rem;margin-bottom:clamp(2.2rem,5vw,3.5rem)}
+.sec-head .no{font:400 .85rem/1.6 var(--mono);color:var(--dim)}
+h2{margin:0;font:600 clamp(2rem,4.4vw,3.6rem)/1.02 var(--sans);letter-spacing:-.035em}
+.intro{max-width:52ch;margin-top:1rem;color:var(--soft);font-size:1.1rem}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr}}
+.sec-r>div{text-align:right}.sec-r .intro{margin-left:auto}
+h3{margin:0;font:600 clamp(1.45rem,2.4vw,1.95rem)/1.1 var(--sans);letter-spacing:-.025em}
+h4{margin:0;font:400 .8rem/1.5 var(--mono);color:var(--dim)}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+.why>div{border-top:1px solid var(--line2);padding-top:1rem}
+.why b{display:block;font-weight:600;font-size:1.1rem;margin-bottom:.5rem;letter-spacing:-.01em}
+.why p{color:var(--soft);font-size:1rem}
+@media (max-width:860px){.why{grid-template-columns:1fr;gap:1.6rem}}
+
+/* work index */
+.index{list-style:none;margin:0 0 clamp(3rem,6vw,5rem);padding:0;border-top:1px solid var(--line2);counter-reset:ix}
+.index li{border-bottom:1px solid var(--line)}
+.index a{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;gap:1rem;align-items:baseline;padding:.75rem 0;text-decoration:none}
+.index a:hover .t{text-decoration:underline}
+.index .n{font:400 .85rem var(--mono);color:var(--dim)}
+.index .t{font-weight:500}
+.index .w{font-size:.9rem;color:var(--dim);text-align:right}
+@media (max-width:620px){.index a{grid-template-columns:2.4rem minmax(0,1fr)}.index .w{grid-column:2;text-align:left}}
+
+/* cases: wall label left, work right */
+.case{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:1.5rem clamp(1.5rem,4vw,3rem);border-top:1px solid var(--ink);padding:1.2rem 0 clamp(3.5rem,7vw,5.5rem)}
+.wl{align-self:start;position:sticky;top:4.6rem}
+.wl .n{display:block;font:400 .85rem var(--mono);color:var(--dim);margin-bottom:.8rem}
+.wl .where{margin-top:.7rem;font-size:.92rem;color:var(--soft)}
+.win{font:400 clamp(1.25rem,2.1vw,1.6rem)/1.32 var(--sans);letter-spacing:-.015em;max-width:34ch;margin-bottom:2rem}
+.pwc>div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-top:1px solid var(--line)}
+.pwc p,.pwc li{color:var(--soft);font-size:1rem}
+.pwc ul{margin:0;padding-left:1.05rem}
+.pwc li{margin-bottom:.4rem}
+.pwc li::marker{color:var(--dim)}
+.safe{margin-top:.6rem;font-size:.92rem;color:var(--dim)}
+.nums{display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:.4rem}
+.nums b{display:block;font:500 2rem/1 var(--sans);letter-spacing:-.03em;color:var(--ink)}
+.nums span{font-size:.9rem;color:var(--soft)}
+.cap{font-size:.88rem;color:var(--dim);margin-top:.6rem}
+@media (max-width:820px){.case{grid-template-columns:1fr}.wl{position:static}}
+@media (max-width:560px){.pwc>div{grid-template-columns:1fr;gap:.35rem}}
+
+.small-h{font:600 1.35rem/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 1.2rem}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+.more>div{border-top:1px solid var(--line2);padding-top:.9rem}
+.more b{display:block;font-weight:600;margin-bottom:.3rem}
+.more p{font-size:.95rem;color:var(--soft)}
+@media (max-width:760px){.more{grid-template-columns:1fr}}
+@media (max-width:520px){.more{grid-template-columns:1fr}}
+
+/* personal projects */
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3.5rem)}
+.proj article{display:flex;flex-direction:column;gap:.55rem;padding:1.1rem 0 3rem;border-top:1px solid var(--ink);min-width:0}
+.proj b{font:600 1.6rem/1.1 var(--sans);letter-spacing:-.03em}
+.proj .what{font:400 .82rem var(--mono);color:var(--dim)}
+.proj p{font-size:1rem;color:var(--soft);margin-bottom:.4rem;max-width:44ch}
+.proj .flow{margin-top:auto}
+@media (max-width:820px){.proj{grid-template-columns:1fr}}
+@supports (grid-template-rows:subgrid){.proj article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:.55rem;align-content:start}.proj article>*{align-self:start}.proj .flow{margin-top:.4rem}.proj p{margin-bottom:0}}
+/* café website figure */
+.proj article.wide{grid-column:1/-1}
+.proj article.wide p{max-width:62ch}
+.cf{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.15fr);gap:1.2rem;align-items:start}
+.cf-win{border:1px solid var(--ink);background:#fff;min-width:0}
+.cf-bar{display:flex;gap:.3rem;align-items:center;padding:.4rem .55rem;border-bottom:1px solid var(--line);font:400 .66rem var(--mono);color:var(--dim)}
+.cf-bar i{width:.45rem;height:.45rem;border-radius:50%;border:1px solid var(--line2);display:inline-block}
+.cf-bar span{margin-left:.5rem}
+.cf-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.8rem;padding:.9rem;align-items:center;background:#f2f4ec}
+.cf-h{font:600 1.05rem/1.12 var(--sans);letter-spacing:-.02em;margin-bottom:.35rem}
+.cf-ln{height:.32rem;background:var(--line2);margin:.3rem 0}
+.cf-btn{display:inline-block;margin-top:.5rem;font:500 .66rem var(--mono);background:var(--ink);color:var(--paper);padding:.25rem .5rem}
+.cf-art svg{width:100%;height:auto;display:block}
+.cf-art .tk{fill:#b8c8a0;stroke:var(--ink);stroke-width:1.2}
+.cf-art .ol{fill:none;stroke:var(--ink);stroke-width:1.2}
+.cf-art .wh{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+.cf-art .cn{fill:#d9b47c;stroke:var(--ink);stroke-width:1}
+.cf-art .sc{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+.cf-art .st{fill:var(--ink)}
+.cf-sec{padding:.65rem .9rem;border-top:1px solid var(--line)}
+.cf-k{font:400 .66rem var(--mono);color:var(--dim);margin-bottom:.4rem}
+.cf-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.cf-menu span{border:1px solid var(--line);padding:.4rem .45rem;font:400 .7rem var(--mono)}
+.cf-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:.6rem;align-items:end}
+.cf-f{font:400 .62rem var(--mono);color:var(--dim);border-bottom:1px solid var(--ink);padding-bottom:.2rem;min-height:2.1rem;display:flex;flex-direction:column;justify-content:space-between}
+.cf-f b{font:400 .72rem var(--mono);color:var(--ink)}
+.cf-send{font:500 .66rem var(--mono);border:1px solid var(--ink);padding:.25rem .5rem}
+.cf-side{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.cf-mail{border:1px solid var(--ink);background:#fff;padding:.6rem .7rem;font-size:.8rem;line-height:1.35}
+.cf-mail .cf-k{margin-bottom:.25rem}
+.cf-mail b{display:block;font-weight:600;margin-bottom:.15rem}
+.cf-note{font:400 .68rem var(--mono);color:var(--dim)}
+@media (max-width:640px){.cf{grid-template-columns:1fr}.cf-hero{grid-template-columns:1fr}.cf-form{grid-template-columns:1fr 1fr}}
+
+/* how */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line2);padding-top:.9rem}
+.steps li::before{content:"0" counter(s);display:block;font:400 .85rem var(--mono);color:var(--dim);margin-bottom:1.6rem}
+.steps b{display:block;font-weight:600;font-size:1.1rem;margin-bottom:.35rem}
+.steps p{font-size:.98rem;color:var(--soft)}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.steps{grid-template-columns:1fr;gap:1.4rem}}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+.who>div{border-top:1px solid var(--line2);padding-top:.9rem}
+.who b{display:block;font-weight:600;font-size:1.1rem;margin-bottom:.4rem}
+.who p{color:var(--soft)}
+@media (max-width:760px){.who{grid-template-columns:1fr;gap:1.4rem}}
+
+.areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem}
+.areas li{border-top:1px solid var(--line2);padding-top:.9rem}
+.areas b{display:block;font:600 1.3rem/1.1 var(--sans);letter-spacing:-.02em;margin-bottom:.5rem}
+.areas span{color:var(--soft);font-size:.98rem}
+@media (max-width:960px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.areas{grid-template-columns:1fr}}
+
+/* experience */
+.cv{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.5rem,4vw,3rem)}
+.photo{margin:0;width:9rem}
+@media (max-width:820px){.photo{width:7rem}}
+.photo .ph{aspect-ratio:4/5;background:#e4e3dd;display:block}
+.photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;display:block;filter:grayscale(1)}
+.photo figcaption{margin-top:.5rem;font:400 .7rem/1.35 var(--mono);color:var(--dim)}
+@media (max-width:820px){.cv{grid-template-columns:1fr}.photo:not(.has-img){display:none}}
+.job{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1.2rem;padding:1rem 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:1px solid var(--ink)}
+.when{font:400 .85rem/1.8 var(--mono);color:var(--dim)}
+.job b{display:block;font-weight:600;font-size:1.05rem;margin-bottom:.2rem}
+.job p{color:var(--soft);font-size:1rem}
+@media (max-width:620px){.job{grid-template-columns:1fr;gap:.2rem}}
+
+.todo{display:inline-block;margin-top:1.4rem;border:1px dashed var(--line2);padding:.8rem 1rem;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 3.5rem;font-size:.86rem;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}
+
+/* figures: how-it-works animations */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{counter-reset:fig}
+.flow{counter-increment:fig;margin:2.2rem 0 0;border-top:1px solid var(--ink);padding:0}
+.flow figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;padding:.6rem 0 1.4rem;font:400 .8rem/1.4 var(--mono);color:var(--dim)}
+.flow .ft{color:var(--ink)}
+.flow .ft::before{content:"Fig. " counter(fig) "   ";white-space:pre;color:var(--dim)}
+.replay{margin-left:auto;font:400 .8rem/1 var(--mono);color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.replay:hover{color:var(--red)}
+.stage{font-size:.9rem;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:.4em;font:400 .76rem/1.3 var(--mono);margin:.2rem .7rem 0 0;white-space:nowrap;color:var(--soft)}
+.chip::before{content:"";flex:none;width:.5em;height:.5em;border:1px solid currentColor}
+.chip.ok{color:var(--ink)}.chip.ok::before{background:currentColor}
+.chip.wait{color:var(--dim)}
+.chip.flag{color:var(--red)}.chip.flag::before{background:currentColor}
+.chip.info{color:var(--ink)}
+.swap{display:inline-grid;justify-items:start;vertical-align:middle}
+.swap>*{grid-area:1/1}
+
+/* motion: short fades, no bounce */
+.flow .a{animation-duration:var(--t,.5s);animation-timing-function:cubic-bezier(.25,0,0,1);animation-fill-mode:both;animation-delay:var(--d,0s)}
+.flow i.a,.flow .gx{display:block}
+.gx{transform-origin:left center}
+svg .pop{transform-box:fill-box;transform-origin:center}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+.flow .pre,.flow .io{opacity:0}
+.js .flow:not(.play):not(.done) .a:not(.v){opacity:0}
+.js .flow:not(.play):not(.done) .pre{opacity:1}
+.flow.play .in{animation-name:aIn}
+.flow.play .drop{animation-name:aDrop}
+.flow.play .pop{animation-name:aPop}
+.flow.play .gx{animation-name:aGx}
+.flow.play .pre{animation-name:aOut}
+.flow.play .io{animation-name:aIO}
+.flow.play .draw{animation-name:aDraw}
+.flow.play .dim{animation-name:aDim}
+.flow.play .shove{animation-name:aShove}
+.flow.done .a{animation:none}
+@keyframes aIn{from{opacity:0;transform:translateY(.2rem)}to{opacity:1;transform:none}}
+@keyframes aDrop{from{opacity:0;transform:translateY(-.4rem)}to{opacity:1;transform:none}}
+@keyframes aPop{from{opacity:0}to{opacity:1}}
+@keyframes aGx{from{transform:scaleX(0)}to{transform:none}}
+@keyframes aOut{from{opacity:1}to{opacity:0}}
+@keyframes aIO{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes aDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes aDim{from{opacity:1}to{opacity:.4}}
+@keyframes aShove{from{opacity:1;transform:none}to{opacity:.55;transform:translateX(.6rem)}}
+
+/* Dealer agent: one car's timeline scrolling through the years */
+.mt-top,.fl-top{display:flex;justify-content:space-between;gap:1rem;font:400 .8rem var(--mono);color:var(--ink);margin-bottom:.6rem}
+.mt-yr,.fl-n{justify-items:end;color:var(--ink)}
+.fl-n{font:500 1.5rem/1 var(--sans);letter-spacing:-.03em}
+.mt-view{position:relative;height:11rem;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 85%,transparent);mask-image:linear-gradient(to right,transparent,#000 3%,#000 85%,transparent)}
+.mt-strip{position:absolute;top:0;bottom:0;left:0;width:3000px;transform:translateX(var(--s))}
+.mt-strip::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--ink)}
+.js .flow:not(.play):not(.done) .mt-strip{transform:none}
+.flow.play .mt-strip{animation:mtScroll 10s linear .4s both}
+@keyframes mtScroll{from{transform:none}to{transform:translateX(var(--s))}}
+.flow.done .mt-strip{animation:none;transform:none}
+.flow.done .mt-view{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+.mt-y{position:absolute;top:50%;bottom:0;width:0;border-left:1px solid var(--ink)}
+.mt-y span{position:absolute;bottom:.35rem;left:.4rem;font:400 .72rem var(--mono);color:var(--dim);white-space:nowrap}
+.mt-q{position:absolute;top:calc(50% - 3px);height:6px;border-left:1px solid var(--line2)}
+.mt-e{position:absolute;top:0;bottom:0;width:0}
+.mt-dot{position:absolute;top:calc(50% - 4px);left:-4px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.mt-lab{position:absolute;left:0;padding-left:.4rem;border-left:1px solid var(--line2);font:400 .74rem/1.2 var(--mono);color:var(--ink);white-space:nowrap}
+.mt-e.up .mt-lab{bottom:calc(50% + 6px);padding-bottom:1.1rem}
+.mt-e.down .mt-lab{top:calc(50% + 6px);padding-top:1.1rem}
+.mt-e.red .mt-dot{background:var(--red)}
+.mt-e.red .mt-lab{color:var(--red);border-color:var(--red)}
+.mt-now{position:absolute;top:0;bottom:0;left:120px;border-left:1px solid var(--red);z-index:2}
+.mt-now span{position:absolute;top:.3rem;left:.35rem;font:400 .7rem var(--mono);color:var(--red)}
+.flow.done .mt-now{display:none}
+
+/* Dealer agent: the same loop across thousands of cars */
+.fl-grid{display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:2px}
+.fl-grid i{display:block;aspect-ratio:1;background:var(--ink)}
+.fl-grid i.r{background:var(--red)}
+.js .flow:not(.play):not(.done) .fl-grid i{background:var(--line)}
+.flow.play .fl-grid i{animation:flLit .3s linear var(--d) both}
+.flow.play .fl-grid i.r{animation-name:flLitR}
+@keyframes flLit{from{background:var(--line)}to{background:var(--ink)}}
+@keyframes flLitR{from{background:var(--line)}to{background:var(--red)}}
+.g0{--d:.2s}.g1{--d:.7s}.g2{--d:1.0s}.g3{--d:1.3s}.g4{--d:1.6s}.g5{--d:1.9s}.g6{--d:2.2s}.g7{--d:2.5s}.g8{--d:2.8s}.g9{--d:3.1s}
+.fl-k{margin:.8rem 0 0;font-size:.86rem;color:var(--soft)}
+.flow.done .fl-grid i,.flow.done .mt-strip{animation:none}
+@media (max-width:600px){.fl-grid{grid-template-columns:repeat(32,minmax(0,1fr));gap:1px}}
+
+/* Payables: a board the bills move across, and the forecast */
+.pv-cols,.pv-lane{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pv-cols span{font:400 .78rem var(--mono);color:var(--dim);padding:0 0 .45rem .6rem;border-left:1px solid var(--line)}
+.pv-board{background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/25% 100%;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:.3rem 0}
+.pv-lane{display:block;position:relative;height:2.3rem}
+.pv-it{position:absolute;top:.25rem;bottom:.25rem;left:0;width:25%;padding:0 .6rem;display:flex;justify-content:space-between;align-items:center;gap:.4rem;font-size:.82rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);transform:translateX(300%);white-space:nowrap;overflow:hidden}
+.pv-it .pv-v{overflow:hidden;text-overflow:ellipsis}
+.pv-amt{font:400 .8rem var(--mono)}
+.js .flow:not(.play):not(.done) .pv-it{opacity:0}
+.flow.play .pv-it{animation:pvMove var(--t) cubic-bezier(.6,0,.2,1) var(--d) both}
+@keyframes pvMove{
+0%{opacity:0;transform:translateX(0);background:#fff;color:var(--ink);border-color:var(--line2)}
+6%{opacity:1;transform:translateX(0)}
+22%,34%{transform:translateX(100%)}
+50%,62%{transform:translateX(200%);background:#fff;color:var(--ink);border-color:var(--line2)}
+78%,100%{opacity:1;transform:translateX(300%);background:var(--ink);color:var(--paper);border-color:var(--ink)}}
+.pv-h{margin:0 0 .2rem;font:400 .8rem var(--mono);color:var(--ink)}
+.pv-h span{color:var(--dim);margin-left:.6rem}
+.pv-fc{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.15fr);gap:1.6rem;margin-top:1.6rem;align-items:start}
+.pv-base{fill:none;stroke:#b9b8b1;stroke-width:1.25;stroke-dasharray:4 4}
+.pv-tick{stroke:var(--red);stroke-width:1.5}
+.pv-side{font-size:.84rem}
+.pv-k{margin:0 0 .3rem;font:400 .74rem var(--mono);color:var(--dim)}
+.pv-lo{display:grid;margin:0 0 1.2rem;font:500 1.3rem/1.15 var(--sans);letter-spacing:-.02em}
+.pv-add{list-style:none;margin:0;padding:0}
+.pv-add li{display:flex;justify-content:space-between;gap:.6rem;padding:.3rem 0;border-bottom:1px solid var(--line);font:400 .76rem var(--mono)}
+.pv-add li span:last-child{color:var(--red)}
+@media (max-width:760px){.pv-fc{grid-template-columns:1fr}}
+.pv-svg{display:block;width:100%;height:auto}
+.pv-min{stroke:var(--red);stroke-width:1;stroke-dasharray:3 3}
+.pv-ln{fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linejoin:round}
+.pv-fin{stroke:var(--ink);stroke-width:1.75}
+.pv-dot{fill:var(--red)}
+.pv-lab{font:400 10px var(--mono);fill:var(--dim)}
+.pv-warn{fill:var(--red)}
+.pv-note{margin:.6rem 0 0;color:var(--soft)}
+@media (max-width:600px){.pv-it .pv-v{display:none}.pv-it{justify-content:center;padding:0 .3rem}.pv-amt{font-size:.7rem}.pv-cols span{padding-left:.3rem;font-size:.68rem}}
+
+/* Close */
+.cl{overflow:hidden}
+.cl-top{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font:400 .8rem var(--mono);color:var(--soft);margin-bottom:.6rem}
+.cl-bad{color:var(--red)}
+.cl-row{display:grid;grid-template-columns:1.1rem minmax(0,1fr) auto minmax(0,13rem);gap:.8rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.flow .dim{opacity:.4}
+.flow .shove{opacity:.55;transform:translateX(.6rem)}
+.js .flow:not(.play):not(.done) .dim,.js .flow:not(.play):not(.done) .shove{opacity:1;transform:none}
+.cl-box{width:.9rem;height:.9rem;border:1px solid var(--line2);display:grid;place-items:center}
+.cl-box i{width:.5rem;height:.5rem}
+.cl-tq{background:#b9b8b1}
+.cl-tk{background:var(--ink)}
+.cl-a{font:400 .85rem var(--mono)}
+.cl-s{font:400 .78rem var(--mono);color:var(--dim)}
+.cl-acct{font:400 .78rem var(--mono);color:var(--soft)}
+.cl-q{margin-top:1.1rem;border-left:2px solid var(--ink);padding:.4rem 0 .4rem .9rem;font-weight:500}
+.cl-ql{display:block;font:400 .76rem var(--mono);color:var(--dim);margin-bottom:.15rem}
+@media (max-width:620px){.cl-row{grid-template-columns:1.1rem minmax(0,1fr) auto}.cl-st{grid-column:2/-1}}
+
+/* Inbox: flood vs triaged */
+.ib2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:start}
+.ib-pane{border:1px solid var(--line2);background:#fff;padding:.8rem}
+.ib-hd{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding-bottom:.55rem;margin-bottom:.4rem;border-bottom:1px solid var(--ink);font:400 .8rem var(--mono)}
+.ib-b{font:400 .78rem var(--mono);color:var(--red);justify-items:end}
+.ib-pane:last-child .ib-b{color:var(--ink)}
+.ib-list{height:15.5rem;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.ib-calm{height:auto;min-height:7.2rem;-webkit-mask-image:none;mask-image:none}
+.ib-n{padding:.38rem 0;border-bottom:1px solid var(--line);font-size:.82rem;line-height:1.3;color:var(--soft)}
+.ib-s{display:block;font:400 .7rem var(--mono);color:var(--dim)}
+.ib-imp{color:var(--ink)}
+.ib-imp .chip{display:flex;white-space:normal;margin-top:.25rem}
+.ib-rh{margin:.6rem 0 .3rem;font:400 .76rem var(--mono);color:var(--dim)}
+.ib-c{display:grid;grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) 1.8rem;gap:.6rem;align-items:center;font-size:.8rem;padding:.18rem 0}
+.ib-c em{font-style:normal;color:var(--red);font:400 .66rem var(--mono)}
+.ib-t{display:block;height:.4rem;background:var(--line)}
+.ib-t i{display:block;height:100%;background:#9d9c95}
+.ib-t i.ib-hot{background:var(--red)}
+.ib-k{font:400 .78rem var(--mono);text-align:right}
+.ib-f{margin:1rem 0 0;color:var(--soft)}
+@media (max-width:700px){.ib2{grid-template-columns:1fr}.ib-list{height:11rem}}
+
+/* Site finder: sources, screen, rank, alert */
+.sf2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.95fr);gap:1.4rem;align-items:start}
+.sf-col{min-width:0}
+.sf-h{margin:0 0 .6rem;padding-bottom:.4rem;border-bottom:1px solid var(--ink);font:400 .78rem var(--mono);color:var(--ink)}
+.sf-src{display:grid;gap:.3rem;margin-bottom:.75rem;font-size:.84rem}
+.sf-lane{position:relative;display:block;height:1px;background:var(--line2);overflow:visible}
+.sf-dot{position:absolute;top:-2px;left:0;width:5px;height:5px;background:var(--ink);opacity:0}
+.flow.play .sf-dot{animation:sfDot 1.1s linear var(--d) 3}
+@keyframes sfDot{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 5px);opacity:0}}
+.sf-big{margin:0 0 .3rem;font:500 1.15rem/1.2 var(--sans);letter-spacing:-.015em}
+.sf-sm{margin:0 0 .7rem;font-size:.8rem;color:var(--soft);line-height:1.4}
+.sf-pass{display:block;height:.4rem;background:var(--line);margin-bottom:.5rem}
+.sf-pass i{display:block;height:100%;background:var(--ink)}
+.sf-r{display:grid;grid-template-columns:4.6rem minmax(0,1fr) 1.6rem;gap:.6rem;align-items:center;padding:.42rem 0;border-bottom:1px solid var(--line);font-size:.84rem}
+.sf-n{white-space:nowrap}
+.sf-n em{font:400 .66rem var(--mono);font-style:normal;color:var(--red)}
+.sf-t{display:block;height:.4rem;background:var(--line)}
+.sf-t i{display:block;height:100%;background:#9d9c95}
+.sf-new .sf-t i{background:var(--ink)}
+.sf-sc{font:400 .8rem var(--mono);text-align:right}
+.sf-alert{border:1px solid var(--ink);background:#fff;padding:.6rem .7rem;font-size:.84rem;line-height:1.4;border-left:3px solid var(--red)}
+.sf-ah{display:block;font:400 .72rem var(--mono);color:var(--dim);margin-bottom:.2rem}
+@media (max-width:960px){.sf2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sf2{grid-template-columns:1fr}}
+
+/* Habits */
+.hb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8.5rem);gap:1.1rem;align-items:start}
+.hb-list{list-style:none;margin:0;padding:0}
+.hb-list li{display:flex;gap:.55rem;align-items:center;font-size:.88rem;padding:.32rem 0;border-bottom:1px solid var(--line)}
+.hb-box{flex:none;width:.85rem;height:.85rem;border:1px solid var(--line2);display:grid;place-items:center}
+.hb-box i{width:.5rem;height:.5rem;background:var(--ink)}
+.mh-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.22rem}
+.mh-d{font:400 .62rem var(--mono);text-align:center;color:var(--dim)}
+.mh-cal i{display:block;aspect-ratio:1;border:1px solid var(--line2)}
+.mh-cal i.on{background:var(--ink);border-color:var(--ink)}
+.mh-s{margin:.6rem 0 0;font:400 .78rem var(--mono);color:var(--soft)}
+
+/* Sous */
+.so-card{border:1px solid var(--line2);padding:.65rem .8rem;background:#fff}
+.so-t{display:block;font:400 .8rem var(--mono);color:var(--dim);margin-bottom:.3rem}
+.so-steps{position:relative;list-style:none;margin:0;padding:0}
+.so-steps li{position:relative;height:1.8rem;line-height:1.8rem;padding-left:1.7rem;font-size:.9rem}
+.so-hl{position:absolute;left:-.4rem;right:-.4rem;top:0;height:1.8rem;background:rgba(18,18,18,.06);border-left:2px solid var(--ink);transform:translateY(3.6rem)}
+.so-ck{position:absolute;left:.35rem;top:0;font-size:.8rem}
+.js .flow:not(.play):not(.done) .so-hl{transform:none}
+.flow.play .so-hl{animation:soHl 3s cubic-bezier(.6,0,.2,1) both}
+@keyframes soHl{0%,22%{transform:translateY(0)}32%,60%{transform:translateY(1.8rem)}74%,100%{transform:translateY(3.6rem)}}
+.so-say{margin-top:.7rem;display:grid;gap:.35rem;font-size:.86rem}
+.so-say span{display:block;max-width:92%;padding:.4rem .6rem}
+.so-you{justify-self:end;border:1px solid var(--line2);background:#fff}
+.so-me{background:var(--ink);color:var(--paper)}
+
+/* Kids' books */
+.kb-in{display:flex;flex-wrap:wrap}
+.kb-in .chip::before{display:none}
+.kb-in .chip{border:1px solid var(--line2);padding:.15rem .45rem;margin-right:.4rem}
+.kb-book{position:relative;display:grid;grid-template-columns:1fr 1fr;height:7.6rem;margin-top:.8rem;perspective:800px}
+.kb-pg,.kb-turn{background:#fff;border:1px solid var(--line2);padding:.55rem .6rem}
+.kb-l{border-right:0}
+.kb-pg i,.kb-turn i{height:.26rem;background:#9d9c95;margin:.5rem 0}
+.kb-r svg{display:block;width:100%;height:100%}
+.kb-r path,.kb-r circle{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.kb-r .kb-eye{fill:var(--ink);stroke:none}
+.kb-turn{position:absolute;top:0;bottom:0;left:50%;width:50%;box-sizing:border-box;transform-origin:left center;transform:rotateY(-180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.js .flow:not(.play):not(.done) .kb-turn{transform:none}
+.flow.play .kb-turn{animation:kbTurn 1s cubic-bezier(.6,0,.2,1) 2.4s both}
+@keyframes kbTurn{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+.kb-done{display:block;margin-top:.6rem;font:400 .8rem var(--mono);color:var(--soft)}
+
+.flow.done .so-hl,.flow.done .kb-turn,.flow.done .fl-grid i,.flow.done .mt-strip,.flow.done .pv-it,.flow.done .sf-dot{animation:none}
+@media (prefers-reduced-motion:reduce){.replay{display:none}}
+
+/* hero additions */
+.lead2{margin:0 0 1.2rem;color:var(--ink);font-size:1.08rem;line-height:1.5;max-width:42ch}
+.cta{margin-top:clamp(2rem,4vw,3rem);border-top:1px solid var(--line);padding-top:1.2rem;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1rem clamp(1.6rem,5vw,5rem);align-items:center}
+.cta p{font:400 1.15rem/1.4 var(--sans);letter-spacing:-.01em;max-width:38ch}
+.cta .go{margin-top:0}
+.todo-btn{cursor:default}.todo-btn .mono{font-size:.78rem;opacity:.75;margin-left:.4rem}
+@media (max-width:820px){.cta{grid-template-columns:1fr}}
+.job.hl b{color:var(--ink)}
+.job.hl .when{color:var(--red)}
+/* dealer: one car drives right, into the dealer and out */
+.dl-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;font:400 .8rem var(--mono);color:var(--ink);margin-bottom:.6rem}
+.cnt{font-variant-numeric:tabular-nums}
+.dl-meter{display:flex;gap:1.4rem}.dl-meter span{color:var(--dim)}.dl-meter b{font-weight:500;color:var(--ink);margin-left:.4rem;display:inline-block;min-width:6.5ch}
+.dl-road{position:relative;height:19rem;overflow:hidden}
+.dl-ground{position:absolute;left:0;right:0;bottom:1.6rem;height:0;border-top:1px solid var(--ink)}
+.dl-carw{position:absolute;bottom:1.65rem;left:0;width:8rem;z-index:1;transform:translateX(calc(var(--rw,40rem)*.02));will-change:transform}
+.dl-car{display:block;width:100%;overflow:visible}
+.dl-body{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.dl-win{fill:none;stroke:var(--ink);stroke-width:1.2}
+.dl-lamp{fill:var(--ink)}
+.dl-wh circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}.dl-wh path{stroke:var(--ink);stroke-width:1.2}
+.dl-shop{position:absolute;right:18%;width:clamp(10rem,24%,15rem);bottom:1.6rem;height:7.6rem;z-index:2;border:1.5px solid var(--ink);border-bottom:0;background:var(--paper)}
+.dl-sign{position:absolute;left:0;right:0;top:.45rem;text-align:center;font:400 .7rem var(--mono);color:var(--ink)}
+.dl-bay{position:absolute;left:12%;right:12%;bottom:0;height:4.2rem;border:1px solid var(--ink);border-bottom:0;overflow:hidden;background:var(--paper)}
+.dl-door{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--paper) 0 7px,var(--line2) 7px 8px);transform-origin:top}
+.dl-in,.dl-done{position:absolute;left:0;right:0;top:1.9rem;text-align:center;font:400 .72rem var(--mono);opacity:0}
+.dl-in{color:var(--red)}.dl-done{color:var(--green)}
+.dl-log{position:absolute;top:.5rem;left:2%;display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;width:min(17rem,60%);z-index:3}
+.dl-bub{position:relative;background:var(--paper);border:1px solid var(--ink);padding:.45rem .65rem .45rem 2rem;font-size:.8rem;line-height:1.35;max-width:100%}
+.dl-bub i{position:absolute;left:.6rem;top:.5rem;font:400 .66rem var(--mono);font-style:normal;color:var(--dim)}
+.dl-bub.you{margin-left:2.2rem}
+.dl-slot{position:absolute;left:0;right:0;top:1.75rem;display:grid;justify-items:center;font:400 .66rem var(--mono)}
+.dl-slot>span{grid-area:1/1;opacity:0;padding:.05rem .35rem;border:1px solid var(--ink)}
+.dl-s1{color:var(--red);border-color:var(--red)!important}
+.dl-nx{display:inline-flex;align-items:center;gap:.4rem;color:var(--dim)}
+.dl-bar{display:inline-block;width:4.5rem;height:.35rem;background:var(--line)}
+.dl-bar i{display:block;height:100%;width:0;background:var(--ink)}
+.dl-bub b{display:block;font-weight:600}
+.dl-bub span{color:var(--soft)}
+.dl-bub.red{border-color:var(--red)}.dl-bub.red b{color:var(--red)}
+.dl-bub.sms{border-radius:.9rem .9rem .9rem .2rem}
+.dl-bub.you{border-radius:.9rem .9rem .2rem .9rem;background:var(--ink);color:var(--paper)}.dl-bub.you span{color:#cfcfca}
+
+.flow.play .dl-carw{animation:dlDrive 28s linear both}
+.flow.play .dl-wh{animation:dlWheel 28s linear both}
+.flow.play .dl-door{animation:dlDoor 28s linear both}
+.flow.play .dl-in{animation:dlIn 28s linear both}
+.flow.play .dl-done{animation:dlDone 28s linear both}
+/* 0-8.6s drive, hold for booking to 19.6s, 19.6-21s into the bay, service to 24s, then out */
+@keyframes dlDrive{0%{transform:translateX(calc(var(--rw,40rem)*.02));animation-timing-function:cubic-bezier(.35,.1,.25,1)}30.7%{transform:translateX(calc(var(--rw,40rem)*.24))}70%{transform:translateX(calc(var(--rw,40rem)*.24));animation-timing-function:ease-in-out}75%{transform:translateX(var(--park,calc(var(--rw,40rem)*.61)))}85.7%{transform:translateX(var(--park,calc(var(--rw,40rem)*.61)));animation-timing-function:cubic-bezier(.55,0,.85,.6)}100%{transform:translateX(calc(var(--rw,40rem)*1.04))}}
+@keyframes dlWheel{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.35,.1,.25,1)}30.7%{transform:rotate(1500deg)}70%{transform:rotate(1500deg);animation-timing-function:ease-in-out}75%{transform:rotate(2900deg)}85.7%{transform:rotate(2900deg);animation-timing-function:cubic-bezier(.55,0,.85,.6)}100%{transform:rotate(4600deg)}}
+@keyframes dlLog{0%,69%{opacity:1}71.5%,100%{opacity:0}}
+@keyframes dlS1{0%,39.2%{opacity:0}40%,58.4%{opacity:1}58.6%,100%{opacity:0}}
+@keyframes dlS2{0%,58.4%{opacity:0}58.6%,76.5%{opacity:1}77%,100%{opacity:0}}
+@keyframes dlBar{0%{width:0;background:var(--ink)}29.5%{width:86%;background:var(--ink)}30.7%,83%{width:88%;background:var(--red)}85%{width:0;background:var(--ink)}100%{width:14%;background:var(--ink)}}
+@keyframes dlShop{0%,38.6%{opacity:0;transform:translateX(3rem)}42%,100%{opacity:1;transform:none}}
+.js .flow:not(.play):not(.done) .dl-shop{opacity:0}
+.flow.play .dl-shop{animation:dlShop 28s cubic-bezier(.2,.7,.2,1) both}
+.flow.play .dl-log{animation:dlLog 28s linear both}.flow.play .dl-s1{animation:dlS1 28s linear both}.flow.play .dl-s2{animation:dlS2 28s linear both}.flow.play .dl-bar i{animation:dlBar 28s linear both}
+@keyframes dlDoor{0%,68%{transform:scaleY(1)}70%,76%{transform:scaleY(0)}78%,84%{transform:scaleY(1)}86%,95%{transform:scaleY(0)}97%,100%{transform:scaleY(1)}}
+@keyframes dlIn{0%,77%{opacity:0}78%,83%{opacity:1}84%,100%{opacity:0}}
+@keyframes dlDone{0%,83%{opacity:0}84%,95%{opacity:1}97%,100%{opacity:0}}
+.flow.done .dl-carw{transform:translateX(calc(var(--rw,40rem)*.24))}
+.flow.done .dl-s2{opacity:1}.flow.done .dl-bar i{width:88%;background:var(--red)}
+@media (max-width:700px){.dl-shop{right:4%;height:6.4rem}.dl-carw{width:5.6rem}.dl-log{width:min(14rem,72%)}.dl-bub{font-size:.74rem}.dl-meter{gap:.4rem .8rem;flex-wrap:wrap}.dl-road{height:22rem}}
+/* dealer: every customer, tags cycling */
+.fl-k2{font:400 .78rem var(--mono);color:var(--dim)}
+.fleet{position:relative;height:23rem;overflow:hidden}
+.fc{position:absolute;left:0;width:2.9rem;color:var(--ink);display:block;transform:translateX(-4rem);will-change:transform}
+.fc svg{display:block;width:100%;height:auto}
+.fc em{position:absolute;left:100%;top:-.1rem;margin-left:.3rem;font:400 .6rem/1 var(--mono);font-style:normal;color:var(--ink);background:var(--paper);border:1px solid var(--line2);padding:.12rem .3rem;white-space:nowrap;opacity:0}
+.fc em.r{color:var(--red);border-color:var(--red)}
+.fc em.s{background:var(--green);color:#fff;border-color:var(--green)}
+.flow.play .fc{animation:fcDrive var(--dur) linear var(--del) infinite}
+.flow.play .fc em.t0{animation:fcT0 var(--dur) linear var(--del) infinite}
+.flow.play .fc em.t1{animation:fcT1 var(--dur) linear var(--del) infinite}
+.flow.play .fc em.t2{animation:fcT2 var(--dur) linear var(--del) infinite}
+.flow.play .fc em.t3{animation:fcT3 var(--dur) linear var(--del) infinite}
+@keyframes fcDrive{from{transform:translateX(-4rem)}to{transform:translateX(calc(var(--fw,60rem) + 1rem))}}
+@keyframes fcT0{0%,12%{opacity:0}14%,30%{opacity:1}32%,100%{opacity:0}}
+@keyframes fcT1{0%,32%{opacity:0}34%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes fcT2{0%,50%{opacity:0}52%,66%{opacity:1}68%,100%{opacity:0}}
+@keyframes fcT3{0%,68%{opacity:0}70%,92%{opacity:1}94%,100%{opacity:0}}
+.flow.done .fc{left:var(--x);transform:none}
+.flow.off .fc,.flow.off .fc em,.flow.off .sf-p{animation-play-state:paused}
+.flow.done .fc em.t3{opacity:1}
+/* site finder: merge, screen, tier, alert */
+.sf3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2rem 2rem;align-items:start}
+.sf3 .sf-h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.9rem}
+.sf-merge{position:relative;height:200px}
+.sf-merge svg{position:absolute;inset:0;width:100%;height:100%}
+.sf-p{fill:none;stroke:var(--line2);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.flow.play .sf-p{stroke:var(--ink);stroke-dasharray:3 7;animation:sfFlow .9s linear infinite;animation-delay:var(--d,0s)}
+.sf-main{stroke-width:2}
+@keyframes sfFlow{to{stroke-dashoffset:-20}}
+.flow.done .sf-p{stroke:var(--ink)}
+.sf-labs span{position:absolute;left:0;transform:translateY(-130%);font:400 .74rem var(--mono);color:var(--soft);background:var(--paper);padding-right:.3rem;white-space:nowrap}
+.sf-stack{display:grid}
+.sf-card{grid-area:1/1;border:1px solid var(--ink);background:#fff;padding:.8rem .9rem}
+.sf-card b{display:block;font-weight:600}
+.sf-sz{display:block;font:400 .74rem var(--mono);color:var(--dim);margin-bottom:.45rem}
+.sf-cks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem .8rem;margin:.2rem 0 .7rem}
+.sf-ck{font:400 .74rem var(--mono)}
+.sf-ck.ok{color:var(--ink)}.sf-ck.no{color:var(--dim)}
+.sf-tier{display:inline-block;font:500 .78rem var(--mono);border:1px solid var(--ink);padding:.12rem .45rem}
+.sf-tier.tS,.sf-tier.tA{background:var(--green);border-color:var(--green);color:#fff}
+.flow.done .sf-card:not(:last-child){display:none}
+.sf-tiers{border-top:1px solid var(--line2)}
+.sf-row{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:.7rem;align-items:center;min-height:2.7rem;padding:.3rem 0;border-bottom:1px solid var(--line)}
+.sf-lt{font:600 1.05rem/1 var(--sans);letter-spacing:-.02em}
+.sf-lt small{display:block;font:400 .56rem var(--mono);color:var(--dim);letter-spacing:0;margin-top:.1rem}
+.sf-row.hot .sf-lt{color:var(--green)}
+.sf-ln{display:flex;flex-wrap:wrap;gap:.35rem}
+.sf-chip{font:400 .68rem var(--mono);border:1px solid var(--line2);padding:.1rem .3rem;white-space:nowrap}
+.sf-row.hot .sf-chip{border-color:var(--green);background:var(--green);color:#fff}
+.sf-alerts{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.sf-alerts li{border:1px solid var(--ink);border-left:3px solid var(--green);background:#fff;padding:.6rem .8rem;font-size:.8rem;line-height:1.35}
+.sf-alerts b{display:block;font-weight:600}
+.sf-alerts span{color:var(--soft)}
+
+@media (max-width:560px){.sf3{grid-template-columns:1fr;gap:1.8rem}.sf-merge{height:170px}}
+
+/* finder additions */
+.sf-d{fill:var(--ink);opacity:0}
+.flow.play .sf-d{opacity:1}
+.sf-cnt{margin:.6rem 0 0;font:400 .76rem var(--mono);color:var(--dim)}.sf-cnt b{font-weight:500;color:var(--ink)}
+.sf-ch{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.sf-xh{margin:0 0 .35rem;font:400 .66rem var(--mono);color:var(--dim)}
+.sf-xs{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
+.sf-x{font:400 .66rem var(--mono);border:1px solid var(--line2);padding:.1rem .3rem}
+.sf-x.ok{border-color:var(--ink);color:var(--ink)}.sf-x.no{color:var(--red);border-color:var(--red)}
+.sf-score{height:.35rem;background:var(--line);margin-bottom:.7rem}.sf-score i{display:block;height:100%;background:var(--ink)}
+.sf-card{min-height:0}
+/* index of personal projects */
+.index-h{margin:0 0 .5rem;font:400 .8rem var(--mono);color:var(--dim)}
+.index{margin-bottom:2rem}
+.index-p{margin-bottom:clamp(3rem,6vw,5rem)}
+/* close: automated run line */
+.cl-run{display:flex;align-items:center;gap:.5rem;margin:0 0 .7rem;font:400 .78rem var(--mono);color:var(--ink)}
+.cl-dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--red)}
+.flow.play .cl-dot{animation:clBlink 1.2s steps(2) 4}
+@keyframes clBlink{50%{opacity:.2}}
+/* einfalt */
+.ef-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;font:400 .8rem var(--mono);color:var(--ink);margin-bottom:.8rem}
+.ef-k{color:var(--dim)}
+.ef-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.6rem}
+.ef-r{display:grid;grid-template-columns:minmax(0,1fr) 4.2rem minmax(0,7rem);gap:.6rem;align-items:center;padding:.42rem 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.ef-r span:nth-child(n+2){font:400 .8rem var(--mono);text-align:right}
+.ef-t{color:var(--dim)}
+.ef-r em{display:block;font:400 .66rem var(--mono);font-style:normal;color:var(--red)}
+.ef-r.best{font-weight:600}.ef-r.best span:first-child::after{content:" Cheapest";font:400 .66rem var(--mono);color:var(--ink);background:var(--wall);padding:.05rem .3rem;margin-left:.3rem}
+.ef-note{margin:.7rem 0 0;font-size:.84rem;color:var(--soft)}
+@media (max-width:700px){.ef-grid{grid-template-columns:1fr}}
+/* christmas games */
+.gm-top{display:flex;justify-content:space-between;font:400 .78rem var(--mono);color:var(--ink);margin-bottom:.5rem}
+.gm-world{position:relative;height:9rem;overflow:hidden;background:#0f1a2b;image-rendering:pixelated}
+.gm-snow{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:22px 22px;opacity:.5}
+.flow.play .gm-snow{animation:gmSnow 6s linear 2}
+@keyframes gmSnow{to{background-position:0 44px}}
+.gm-floor{position:absolute;left:0;right:0;bottom:0;height:1.4rem;background:#f4f4f0;border-top:3px solid #dfe6ee}
+.gm-gift{position:absolute;bottom:1.4rem;width:14px;height:14px;background:var(--red);box-shadow:inset 6px 0 0 -4px #fff,inset -6px 0 0 -4px #fff}
+.gm-star{position:absolute;bottom:4.6rem;width:10px;height:10px;background:#ffd34d;clip-path:polygon(50% 0,62% 38%,100% 38%,69% 60%,80% 100%,50% 75%,20% 100%,31% 60%,0 38%,38% 38%)}
+.flow.play .gm-star{animation:gmStar .3s linear var(--s) both}
+@keyframes gmStar{to{opacity:0;transform:translateY(-12px)}}
+.gm-p{position:absolute;bottom:1.4rem;left:2%;width:14px;will-change:transform,left}
+.gm-hd{display:block;width:10px;height:10px;margin:0 auto;background:#f2c9a0}
+.gm-bd{display:block;width:14px;height:14px;background:#d7261e}
+.gm-p.g2 .gm-bd{background:#2f7d4f}.gm-p.g3 .gm-bd{background:#3a5bd9}
+.gm-p em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:12px;font:400 .58rem var(--mono);font-style:normal;color:#fff;white-space:nowrap}
+.flow.play .gm-p{animation:gmRun 6s linear var(--o) both,gmJump 6s linear var(--o) both}
+@keyframes gmRun{from{left:2%}to{left:94%}}
+@keyframes gmJump{0%,30%,40%,59%,69%,86%{transform:none;animation-timing-function:cubic-bezier(.2,.65,.35,1)}35%,64%,91%{transform:translateY(-2rem);animation-timing-function:cubic-bezier(.65,0,.8,.35)}96%,100%{transform:none}}
+.flow.done .gm-p{left:80%}
+.gm-k{margin:.6rem 0 0;font-size:.86rem;color:var(--soft)}
+/* truck concept embed */
+.embed-wrap{margin-top:2.2rem;border-top:1px solid var(--ink)}
+.embed-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;padding:.6rem 0 1rem;font:400 .8rem/1.4 var(--mono);color:var(--dim)}
+.embed-cap .ft2{color:var(--ink)}
+.embed-cap a{color:var(--ink)}
+.truck-embed{min-height:4rem}
+.truck-embed.is-embed{height:min(78vh,640px)}
+.embed-fb{font-size:.92rem;color:var(--soft);margin-bottom:.4rem}
+.truck-embed .flow{margin-top:1rem}
+/* grain study controls */
+.gs-ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1.2rem;margin-top:.9rem;font:400 .74rem var(--mono);color:var(--soft)}
+.gs-pal{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.gs-sw{width:1.5rem;height:1.5rem;border:1px solid var(--line2);padding:0;cursor:pointer}
+.gs-sw[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+.gs-pn{margin-left:.5rem;color:var(--ink)}
+.gs-sl{display:grid;grid-template-columns:4.6rem minmax(0,1fr);align-items:center;gap:.5rem}
+.gs-sl input{width:100%;accent-color:var(--ink)}
+.gs-reset{justify-self:start;font:400 .74rem var(--mono);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a class="name" href="#top">Alexander Jónsson</a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#personal">Projects</a></li><li><a href="#cv">CV</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <h1>Hi, I'm Alexander.</h1>
+  <div class="hero-grid">
+    <p class="lead">I'm an entrepreneur building NYC's first authentically Nordic outdoor bathhouse, coming soon to Brooklyn.</p>
+    <div>
+      <p class="lead2">I also love technology and helping small businesses. I can help you bring AI into your business processes, so you can grow faster and automate your back office: email, bills and more.</p>
+      <ul class="bio">
+        <li>Co-founder and CFO of SUND</li>
+        <li>Before that, a manager at Simon-Kucher</li>
+        <li>Master's in Management Science and Engineering from Columbia, focused on data science</li>
+        <li>BS in Industrial Engineering from the University of Iceland</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cta">
+    <p>Have an interesting project you'd like to work on together? Send me an email.</p>
+    <div class="go"><a class="btn" href="mailto:alexanderbrekij@gmail.com">Email me</a><a class="plain" href="mailto:alexanderbrekij@gmail.com">alexanderbrekij@gmail.com</a><a class="plain" href="#work">See example work</a></div>
+  </div>
+</div></header>
+
+<section class="sec" id="work"><div class="wrap">
+  <div class="sec-head"><span class="no">01</span><div><h2>Example work</h2><p class="intro">Agents, automations, 3D concepts and more, built for real businesses.</p></div></div>
+
+  <ol class="index">
+    <li><a href="#dealer"><span class="n">01</span><span class="t">Service agent for car dealers</span><span class="w">In daily use at a car dealer</span></a></li>
+    <li><a href="#finder"><span class="n">02</span><span class="t">Commercial-space finder</span><span class="w">Automated site search for growing businesses</span></a></li>
+    <li><a href="#inbox"><span class="n">03</span><span class="t">Inbox triage</span><span class="w">No more chaos</span></a></li>
+    <li><a href="#payables"><span class="n">04</span><span class="t">Payables forecast</span><span class="w">26 weeks ahead, always up to date</span></a></li>
+    <li><a href="#close"><span class="n">05</span><span class="t">Month-end close</span><span class="w">QuickBooks, fully automated</span></a></li>
+    <li><a href="#truck"><span class="n">06</span><span class="t">Coffee and ice cream truck</span><span class="w">3D concept and brand made for a small business operator</span></a></li>
+    <li><a href="#einfalt"><span class="n">07</span><span class="t">Einfalt</span><span class="w">Mortgage and car loan comparison for Iceland</span></a></li>
+  </ol>
+  <p class="index-h">Personal projects</p>
+  <ol class="index index-p">
+    <li><a href="#p-games"><span class="n">P1</span><span class="t">Christmas video games</span><span class="w">Custom games for my nephews, starring the family</span></a></li>
+    <li><a href="#p-sous"><span class="n">P2</span><span class="t">Sous</span><span class="w">Cooking, by voice</span></a></li>
+    <li><a href="#p-books"><span class="n">P3</span><span class="t">Kids' books</span><span class="w">Write and illustrate</span></a></li>
+    <li><a href="#p-habits"><span class="n">P4</span><span class="t">Habits</span><span class="w">A habit-building app</span></a></li>
+    <li><a href="#p-grain"><span class="n">P5</span><span class="t">Grain study</span><span class="w">A live shader you can play with</span></a></li>
+  </ol>
+
+  <article class="case" id="dealer">
+    <header class="wl"><span class="n">01</span><h3>Service agent for car dealers</h3><p class="where">In daily use at a car dealer</p></header>
+    <div class="body">
+      <p class="win">In daily use, automating hundreds of hours of work that used to take two to three full-time people.</p>
+      <div class="pwc">
+        <div><h4>The problem</h4><p>Car owners need regular service to keep their warranty, and a dealer with thousands of customers can't track who is due and when. That causes real problems for the dealer, because the service center is booked out weeks in advance.</p></div>
+        <div><h4>What I built</h4><p>With a partner in Iceland, we built agentic account management for car dealers. It watches every customer's car, sees when service is coming up, reserves a time with the dealer, texts the customer to confirm, and manages the whole process end to end.</p></div>
+        <div><h4>Why it matters</h4><p>Getting customers to service their cars at the dealer is a big win. It builds loyalty, makes the next car sale more likely, and keeps the customer's warranty in good standing in case anything happens to the car.</p></div>
+      </div>
+      <figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the dealer service animation">Replay</button></figcaption><p class="vh">One customer’s car drives to the right while its age and mileage count up and a bar fills toward its next service. The dealer’s service center appears once the service is booked. At month 21 the agent sees service is due in three months, reserves Tuesday at 9:00 with the dealer and texts the customer, who confirms. The steps stack up in order above the car. If the customer doesn’t reply, the dealer gets a task to call. The car drives into the dealer’s service center, the service is done, and it drives back out.</p><div class="stage" aria-hidden="true"><div class="dl"><div class="dl-top"><span>One customer’s car</span><span class="dl-meter"><span>Age <b class="cnt" data-seg="0,0;8.6,21;19.6,22;23,24;28,26" data-fmt="mo">0 months</b></span><span>Mileage <b class="cnt" data-seg="0,0;8.6,27400;19.6,28100;21,28300;24,28300;28,31600" data-fmt="km">0 km</b></span><span class="dl-nx">Next service <i class="dl-bar"><i></i></i></span></span></div><div class="dl-road"><div class="dl-shop"><span class="dl-sign">Dealer service center</span><span class="dl-slot"><span class="dl-s1">Tue 9:00 · reserved</span><span class="dl-s2">Tue 9:00 · confirmed</span></span><div class="dl-bay"><i class="dl-door"></i></div><span class="dl-in">In service</span><span class="dl-done">Done. Warranty kept.</span></div><div class="dl-carw"><svg class="dl-car" viewBox="0 0 120 52" aria-hidden="true"><path class="dl-body" d="M6 38 L6 30 Q7 26 12 25 L26 23 L40 10 Q43 8 48 8 L74 8 Q79 8 82 11 L94 23 L110 25 Q114 26 114 31 L114 38 Z"/><path class="dl-win" d="M44 12 L58 12 L58 23 L32 23 Z M62 12 L74 12 Q77 12 79 14 L87 23 L62 23 Z"/><circle class="dl-lamp" cx="111" cy="29" r="2"/><g class="dl-wh" style="transform-origin:30px 40px"><circle cx="30" cy="40" r="9"/><path d="M30 31 V49 M21 40 H39"/></g><g class="dl-wh" style="transform-origin:92px 40px"><circle cx="92" cy="40" r="9"/><path d="M92 31 V49 M83 40 H101"/></g></svg></div><div class="dl-log"><div class="dl-bub red a in" style="--d:8.6s;--t:.6s"><i>1</i><b>Service due in 3 months</b><span>Spotted from the car’s age and mileage</span></div><div class="dl-bub a in" style="--d:11.0s;--t:.6s"><i>2</i><b>Time reserved with the dealer</b><span>Tuesday at 9:00, the first open slot</span></div><div class="dl-bub sms a in" style="--d:13.6s;--t:.6s"><i>3</i><b>Text to the customer</b><span>“I’ve reserved Tuesday at 9:00 for your service. Reply YES to keep it.”</span></div><div class="dl-bub you a in" style="--d:16.4s;--t:.6s"><i>4</i><b>Customer: “Yes”</b><span>No reply? The dealer gets a task to call.</span></div></div><div class="dl-ground"></div></div></div></div></figure><figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the dealer customers animation">Replay</button></figcaption><p class="vh">Many cars drive along at different speeds. As each one goes, its tag moves from due to booked to confirmed to serviced, all handled automatically.</p><div class="stage" aria-hidden="true"><div class="fl-top"><span>Every customer, all year</span><span class="fl-k2">Due, booked, confirmed, serviced</span></div><div class="fleet"><svg width="0" height="0" style="position:absolute"><defs><symbol id="carsym" viewBox="0 0 120 52"><path d="M6 38 L6 30 Q7 26 12 25 L26 23 L40 10 Q43 8 48 8 L74 8 Q79 8 82 11 L94 23 L110 25 Q114 26 114 31 L114 38 Z" fill="currentColor"/><circle cx="30" cy="40" r="9" fill="currentColor" stroke="#fbfbf8" stroke-width="3"/><circle cx="92" cy="40" r="9" fill="currentColor" stroke="#fbfbf8" stroke-width="3"/></symbol></defs></svg><span class="fc" style="top:0.30rem;--dur:19.8s;--del:-0.4s;--x:2%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:0.30rem;--dur:19.8s;--del:-3.8s;--x:19%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:0.30rem;--dur:19.8s;--del:-7.8s;--x:39%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:0.30rem;--dur:19.8s;--del:-10.5s;--x:53%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:0.30rem;--dur:19.8s;--del:-15.2s;--x:77%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:0.30rem;--dur:19.8s;--del:-17.1s;--x:86%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:2.35rem;--dur:21.8s;--del:-0.4s;--x:2%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:2.35rem;--dur:21.8s;--del:-4.6s;--x:21%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:2.35rem;--dur:21.8s;--del:-7.8s;--x:36%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:2.35rem;--dur:21.8s;--del:-12.3s;--x:56%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:2.35rem;--dur:21.8s;--del:-16.3s;--x:75%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:2.35rem;--dur:21.8s;--del:-18.9s;--x:87%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:4.40rem;--dur:20.1s;--del:-0.2s;--x:1%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:4.40rem;--dur:20.1s;--del:-4.9s;--x:24%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:4.40rem;--dur:20.1s;--del:-8.0s;--x:40%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:4.40rem;--dur:20.1s;--del:-10.8s;--x:54%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:4.40rem;--dur:20.1s;--del:-14.5s;--x:72%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:4.40rem;--dur:20.1s;--del:-17.7s;--x:88%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:6.45rem;--dur:30.2s;--del:-2.9s;--x:10%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:6.45rem;--dur:30.2s;--del:-6.5s;--x:22%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:6.45rem;--dur:30.2s;--del:-13.4s;--x:45%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:6.45rem;--dur:30.2s;--del:-17.5s;--x:58%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:6.45rem;--dur:30.2s;--del:-21.0s;--x:69%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:6.45rem;--dur:30.2s;--del:-26.1s;--x:86%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:8.50rem;--dur:24.7s;--del:-0.3s;--x:1%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:8.50rem;--dur:24.7s;--del:-6.8s;--x:27%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:8.50rem;--dur:24.7s;--del:-10.3s;--x:41%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:8.50rem;--dur:24.7s;--del:-13.6s;--x:55%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:8.50rem;--dur:24.7s;--del:-19.0s;--x:77%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:8.50rem;--dur:24.7s;--del:-22.2s;--x:90%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:10.55rem;--dur:25.2s;--del:-1.4s;--x:5%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:10.55rem;--dur:25.2s;--del:-5.1s;--x:20%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:10.55rem;--dur:25.2s;--del:-9.4s;--x:37%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:10.55rem;--dur:25.2s;--del:-15.4s;--x:61%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:10.55rem;--dur:25.2s;--del:-18.1s;--x:72%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:10.55rem;--dur:25.2s;--del:-22.4s;--x:89%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:12.60rem;--dur:28.8s;--del:-1.8s;--x:6%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:12.60rem;--dur:28.8s;--del:-8.1s;--x:28%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:12.60rem;--dur:28.8s;--del:-11.0s;--x:38%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:12.60rem;--dur:28.8s;--del:-15.2s;--x:53%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:12.60rem;--dur:28.8s;--del:-19.8s;--x:69%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:12.60rem;--dur:28.8s;--del:-25.1s;--x:87%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:14.65rem;--dur:28.4s;--del:-0.5s;--x:2%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:14.65rem;--dur:28.4s;--del:-5.6s;--x:20%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:14.65rem;--dur:28.4s;--del:-12.5s;--x:44%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:14.65rem;--dur:28.4s;--del:-15.4s;--x:54%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:14.65rem;--dur:28.4s;--del:-22.0s;--x:77%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:14.65rem;--dur:28.4s;--del:-26.1s;--x:92%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:16.70rem;--dur:24.4s;--del:-2.0s;--x:8%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:16.70rem;--dur:24.4s;--del:-6.4s;--x:26%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:16.70rem;--dur:24.4s;--del:-9.9s;--x:40%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:16.70rem;--dur:24.4s;--del:-13.8s;--x:57%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:16.70rem;--dur:24.4s;--del:-18.8s;--x:77%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:16.70rem;--dur:24.4s;--del:-22.2s;--x:91%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:18.75rem;--dur:24.3s;--del:-1.4s;--x:6%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:18.75rem;--dur:24.3s;--del:-6.2s;--x:25%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:18.75rem;--dur:24.3s;--del:-8.9s;--x:37%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:18.75rem;--dur:24.3s;--del:-13.1s;--x:54%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:18.75rem;--dur:24.3s;--del:-18.0s;--x:74%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:18.75rem;--dur:24.3s;--del:-22.4s;--x:92%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:20.80rem;--dur:25.6s;--del:-0.3s;--x:1%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:20.80rem;--dur:25.6s;--del:-4.7s;--x:18%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg></span><span class="fc" style="top:20.80rem;--dur:25.6s;--del:-9.9s;--x:39%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:20.80rem;--dur:25.6s;--del:-15.3s;--x:60%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:20.80rem;--dur:25.6s;--del:-18.2s;--x:71%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span><span class="fc" style="top:20.80rem;--dur:25.6s;--del:-22.1s;--x:86%"><svg viewBox="0 0 120 52"><use href="#carsym"/></svg><em class="t0 r">Due</em><em class="t1 ">Booked</em><em class="t2 ">Confirmed</em><em class="t3 s">Serviced</em></span></div><p class="fl-k">Every car gets serviced, fully automated from end to end.</p></div></figure>
+    </div>
+  </article>
+
+  <article class="case" id="finder">
+    <header class="wl"><span class="n">02</span><h3>Commercial-space finder</h3><p class="where">Automated site search for growing businesses</p></header>
+    <div class="body">
+      <p class="win">Hours of searching become an automatic, ranked shortlist. Only the best sites send an alert.</p>
+      <div class="pwc">
+        <div><h4>The problem</h4><p>Finding the right space means reading hundreds of listings, and what makes a site right for one business is specific: size, outdoor space, transit, neighbors, zoning, price and more.</p></div>
+        <div><h4>What I built</h4><ul>
+          <li>Tools that search commercial listings across New York City, the Hudson Valley and Long Island and qualify each site with AI.</li>
+          <li>It cross-references every site with zoning, environmental and local authority records.</li>
+          <li>Each site gets a score on more than 25 criteria, weighted to what the business needs, and shows up on a map and a ranked list.</li>
+          <li>I rate sites with stars and short tags, and the weights adjust to match.</li>
+          <li>Each fact is marked as checked, single-source, estimated or missing, so a thin listing can't outrank a well-documented one.</li>
+        </ul></div>
+        <div><h4>What changed</h4><p>Finding, qualifying and shortlisting sites used to take hours and hours. Now it happens fully automatically, in far more detail, so no time is wasted and the diamonds in the rough don't get missed.</p></div>
+      </div>
+      <figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the commercial-space finder animation">Replay</button></figcaption><p class="vh">Listings from six sources stream into one feed. Each site is screened on size, outdoor space, transit and price, cross-checked with zoning, environmental and local authority records, scored, and sorted into tiers from S, superb, down to D. Sites in S or A tier send an email alert.</p><div class="stage" aria-hidden="true"><div class="sf3"><div class="sf-in"><p class="sf-h">1 · Read every source</p><div class="sf-merge"><svg viewBox="0 0 240 190" preserveAspectRatio="none"><path id="sfp0" class="sf-p" d="M0 15 C 80 15, 100 95, 170 95 L 240 95"/><path id="sfp1" class="sf-p" d="M0 47 C 80 47, 100 95, 170 95 L 240 95"/><path id="sfp2" class="sf-p" d="M0 79 C 80 79, 100 95, 170 95 L 240 95"/><path id="sfp3" class="sf-p" d="M0 111 C 80 111, 100 95, 170 95 L 240 95"/><path id="sfp4" class="sf-p" d="M0 143 C 80 143, 100 95, 170 95 L 240 95"/><path id="sfp5" class="sf-p" d="M0 175 C 80 175, 100 95, 170 95 L 240 95"/><path class="sf-p sf-main" d="M170 95 L 240 95"/><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.2s" repeatCount="indefinite" data-off="0.0"><mpath href="#sfp0"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.2s" repeatCount="indefinite" data-off="1.1"><mpath href="#sfp0"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.3s" repeatCount="indefinite" data-off="0.0"><mpath href="#sfp1"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.3s" repeatCount="indefinite" data-off="1.1"><mpath href="#sfp1"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.5s" repeatCount="indefinite" data-off="0.0"><mpath href="#sfp2"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.5s" repeatCount="indefinite" data-off="1.1"><mpath href="#sfp2"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.6s" repeatCount="indefinite" data-off="0.0"><mpath href="#sfp3"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.6s" repeatCount="indefinite" data-off="1.1"><mpath href="#sfp3"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.7s" repeatCount="indefinite" data-off="0.0"><mpath href="#sfp4"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.7s" repeatCount="indefinite" data-off="1.1"><mpath href="#sfp4"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.9s" repeatCount="indefinite" data-off="0.0"><mpath href="#sfp5"/></animateMotion></circle><circle class="sf-d" r="2.6"><animateMotion begin="indefinite" dur="2.9s" repeatCount="indefinite" data-off="1.1"><mpath href="#sfp5"/></animateMotion></circle></svg><div class="sf-labs"><span class="a in" style="--d:0.10s;top:15px">Listing sites</span><span class="a in" style="--d:0.22s;top:47px">Broker emails</span><span class="a in" style="--d:0.34s;top:79px">Public records</span><span class="a in" style="--d:0.46s;top:111px">Zoning maps</span><span class="a in" style="--d:0.58s;top:143px">Environmental data</span><span class="a in" style="--d:0.70s;top:175px">Transit data</span></div></div><p class="sf-cnt">Listings read <b class="cnt" data-seg="0,0;17,412" data-fmt="n">0</b></p></div><div><p class="sf-h">2 · Screen and score each site</p><div class="sf-stack"><div class="sf-card a io" style="--d:2.00s;--t:1.90s"><div class="sf-ch"><b>Site 07</b><span class="sf-sz">12,800 sq ft</span></div><div class="sf-cks"><span class="sf-ck ok a in" style="--d:2.20s">✓ Size</span><span class="sf-ck ok a in" style="--d:2.33s">✓ Outdoor space</span><span class="sf-ck ok a in" style="--d:2.46s">✓ Transit</span><span class="sf-ck no a in" style="--d:2.59s">✕ Price</span></div><p class="sf-xh">Cross-checked with</p><div class="sf-xs"><span class="sf-x ok a in" style="--d:2.75s">Zoning</span><span class="sf-x ok a in" style="--d:2.90s">Environmental</span><span class="sf-x no a in" style="--d:3.05s">Local authority</span></div><div class="sf-score"><i class="a gx" style="--d:3.20s;--t:.5s;width:62%"></i></div><span class="sf-tier tB a pop" style="--d:3.45s">Score 62 · Tier B</span></div><div class="sf-card a io" style="--d:3.90s;--t:1.90s"><div class="sf-ch"><b>Site 12</b><span class="sf-sz">4,200 sq ft</span></div><div class="sf-cks"><span class="sf-ck ok a in" style="--d:4.10s">✓ Size</span><span class="sf-ck ok a in" style="--d:4.23s">✓ Outdoor space</span><span class="sf-ck ok a in" style="--d:4.36s">✓ Transit</span><span class="sf-ck ok a in" style="--d:4.49s">✓ Price</span></div><p class="sf-xh">Cross-checked with</p><div class="sf-xs"><span class="sf-x ok a in" style="--d:4.65s">Zoning</span><span class="sf-x ok a in" style="--d:4.80s">Environmental</span><span class="sf-x ok a in" style="--d:4.95s">Local authority</span></div><div class="sf-score"><i class="a gx" style="--d:5.10s;--t:.5s;width:94%"></i></div><span class="sf-tier tS a pop" style="--d:5.35s">Score 94 · Tier S</span></div><div class="sf-card a io" style="--d:5.80s;--t:1.90s"><div class="sf-ch"><b>Site 03</b><span class="sf-sz">9,500 sq ft</span></div><div class="sf-cks"><span class="sf-ck ok a in" style="--d:6.00s">✓ Size</span><span class="sf-ck ok a in" style="--d:6.13s">✓ Outdoor space</span><span class="sf-ck no a in" style="--d:6.26s">✕ Transit</span><span class="sf-ck no a in" style="--d:6.39s">✕ Price</span></div><p class="sf-xh">Cross-checked with</p><div class="sf-xs"><span class="sf-x ok a in" style="--d:6.55s">Zoning</span><span class="sf-x no a in" style="--d:6.70s">Environmental</span><span class="sf-x no a in" style="--d:6.85s">Local authority</span></div><div class="sf-score"><i class="a gx" style="--d:7.00s;--t:.5s;width:48%"></i></div><span class="sf-tier tC a pop" style="--d:7.25s">Score 48 · Tier C</span></div><div class="sf-card a io" style="--d:7.70s;--t:1.90s"><div class="sf-ch"><b>Site 19</b><span class="sf-sz">6,100 sq ft</span></div><div class="sf-cks"><span class="sf-ck ok a in" style="--d:7.90s">✓ Size</span><span class="sf-ck ok a in" style="--d:8.03s">✓ Outdoor space</span><span class="sf-ck ok a in" style="--d:8.16s">✓ Transit</span><span class="sf-ck ok a in" style="--d:8.29s">✓ Price</span></div><p class="sf-xh">Cross-checked with</p><div class="sf-xs"><span class="sf-x ok a in" style="--d:8.45s">Zoning</span><span class="sf-x ok a in" style="--d:8.60s">Environmental</span><span class="sf-x no a in" style="--d:8.75s">Local authority</span></div><div class="sf-score"><i class="a gx" style="--d:8.90s;--t:.5s;width:83%"></i></div><span class="sf-tier tA a pop" style="--d:9.15s">Score 83 · Tier A</span></div><div class="sf-card a io" style="--d:9.60s;--t:1.90s"><div class="sf-ch"><b>Site 21</b><span class="sf-sz">15,000 sq ft</span></div><div class="sf-cks"><span class="sf-ck ok a in" style="--d:9.80s">✓ Size</span><span class="sf-ck no a in" style="--d:9.93s">✕ Outdoor space</span><span class="sf-ck no a in" style="--d:10.06s">✕ Transit</span><span class="sf-ck no a in" style="--d:10.19s">✕ Price</span></div><p class="sf-xh">Cross-checked with</p><div class="sf-xs"><span class="sf-x no a in" style="--d:10.35s">Zoning</span><span class="sf-x no a in" style="--d:10.50s">Environmental</span><span class="sf-x no a in" style="--d:10.65s">Local authority</span></div><div class="sf-score"><i class="a gx" style="--d:10.80s;--t:.5s;width:27%"></i></div><span class="sf-tier tD a pop" style="--d:11.05s">Score 27 · Tier D</span></div><div class="sf-card a io" style="--d:11.50s;--t:1.90s"><div class="sf-ch"><b>Site 08</b><span class="sf-sz">7,400 sq ft</span></div><div class="sf-cks"><span class="sf-ck ok a in" style="--d:11.70s">✓ Size</span><span class="sf-ck ok a in" style="--d:11.83s">✓ Outdoor space</span><span class="sf-ck ok a in" style="--d:11.96s">✓ Transit</span><span class="sf-ck ok a in" style="--d:12.09s">✓ Price</span></div><p class="sf-xh">Cross-checked with</p><div class="sf-xs"><span class="sf-x ok a in" style="--d:12.25s">Zoning</span><span class="sf-x ok a in" style="--d:12.40s">Environmental</span><span class="sf-x no a in" style="--d:12.55s">Local authority</span></div><div class="sf-score"><i class="a gx" style="--d:12.70s;--t:.5s;width:79%"></i></div><span class="sf-tier tA a pop" style="--d:12.95s">Score 79 · Tier A</span></div><div class="sf-card a io" style="--d:13.40s;--t:1.90s"><div class="sf-ch"><b>Site 15</b><span class="sf-sz">3,300 sq ft</span></div><div class="sf-cks"><span class="sf-ck ok a in" style="--d:13.60s">✓ Size</span><span class="sf-ck ok a in" style="--d:13.73s">✓ Outdoor space</span><span class="sf-ck ok a in" style="--d:13.86s">✓ Transit</span><span class="sf-ck no a in" style="--d:13.99s">✕ Price</span></div><p class="sf-xh">Cross-checked with</p><div class="sf-xs"><span class="sf-x ok a in" style="--d:14.15s">Zoning</span><span class="sf-x ok a in" style="--d:14.30s">Environmental</span><span class="sf-x no a in" style="--d:14.45s">Local authority</span></div><div class="sf-score"><i class="a gx" style="--d:14.60s;--t:.5s;width:58%"></i></div><span class="sf-tier tB a pop" style="--d:14.85s">Score 58 · Tier B</span></div><div class="sf-card a in" style="--d:15.30s"><div class="sf-ch"><b>Site 26</b><span class="sf-sz">5,900 sq ft</span></div><div class="sf-cks"><span class="sf-ck ok a in" style="--d:15.50s">✓ Size</span><span class="sf-ck ok a in" style="--d:15.63s">✓ Outdoor space</span><span class="sf-ck no a in" style="--d:15.76s">✕ Transit</span><span class="sf-ck no a in" style="--d:15.89s">✕ Price</span></div><p class="sf-xh">Cross-checked with</p><div class="sf-xs"><span class="sf-x ok a in" style="--d:16.05s">Zoning</span><span class="sf-x no a in" style="--d:16.20s">Environmental</span><span class="sf-x no a in" style="--d:16.35s">Local authority</span></div><div class="sf-score"><i class="a gx" style="--d:16.50s;--t:.5s;width:44%"></i></div><span class="sf-tier tC a pop" style="--d:16.75s">Score 44 · Tier C</span></div></div></div><div><p class="sf-h">3 · Sort into tiers</p><div class="sf-tiers"><div class="sf-row hot"><span class="sf-lt">S<small>Superb</small></span><span class="sf-ln"><span class="sf-chip a in" style="--d:5.55s">Site 12</span></span></div><div class="sf-row hot"><span class="sf-lt">A</span><span class="sf-ln"><span class="sf-chip a in" style="--d:9.35s">Site 19</span><span class="sf-chip a in" style="--d:13.15s">Site 08</span></span></div><div class="sf-row"><span class="sf-lt">B</span><span class="sf-ln"><span class="sf-chip a in" style="--d:3.65s">Site 07</span><span class="sf-chip a in" style="--d:15.05s">Site 15</span></span></div><div class="sf-row"><span class="sf-lt">C</span><span class="sf-ln"><span class="sf-chip a in" style="--d:7.45s">Site 03</span><span class="sf-chip a in" style="--d:16.95s">Site 26</span></span></div><div class="sf-row"><span class="sf-lt">D</span><span class="sf-ln"><span class="sf-chip a in" style="--d:11.25s">Site 21</span></span></div></div></div><div><p class="sf-h">4 · Alert on S and A only</p><ul class="sf-alerts"><li class="a in" style="--d:5.70s"><b>Site 12, tier S</b><span>4,200 sq ft. Email alert sent.</span></li><li class="a in" style="--d:9.50s"><b>Site 19, tier A</b><span>6,100 sq ft. Email alert sent.</span></li><li class="a in" style="--d:13.30s"><b>Site 08, tier A</b><span>7,400 sq ft. Email alert sent.</span></li></ul></div></div></div></figure>
+    </div>
+  </article>
+
+  <article class="case" id="inbox">
+    <header class="wl"><span class="n">03</span><h3>Inbox triage</h3><p class="where">No more chaos, just a calmer inbox</p><p class="safe">It never sends, replies, deletes or clicks a link.</p></header>
+    <div class="body">
+      <p class="win">No more chaos. You only see what needs your input, and everything else is sorted and taken care of.</p>
+      <div class="pwc">
+        <div><h4>The problem</h4><p>I had several busy inboxes with years of threads. Replies, invoices, payments and notices were buried under newsletters, notifications and random requests.</p></div>
+        <div><h4>What I built</h4><ul>
+          <li>My agent reads each new email and labels it: urgent, this week, whenever, FYI, waiting for a reply, unpaid invoice, paid invoice, notification or marketing.</li>
+          <li>Payment confirmations move the matching bill from unpaid to paid.</li>
+          <li>Old read mail is filed away, and marketing senders are listed with their unsubscribe links for me to choose.</li>
+        </ul></div>
+        <div><h4>What changed</h4><p>Every hour, what needs me sits at the top of the inbox, and invoices go straight into the payables process instead of getting lost.</p></div>
+      </div>
+      <figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the inbox triage animation">Replay</button></figcaption><p class="vh">Left, without triage: emails pour in and the phone shows 136 unread notifications, with the client's question buried. Right, with triage: the same emails are sorted by rules into reply needed, invoices, FYI, notifications and marketing, and only two alerts reach the phone: the client's question and the payment that marks an invoice paid.</p><div class="stage" aria-hidden="true"><div class="ib2"><div class="ib-pane"><div class="ib-hd"><span>Without triage</span><span class="swap ib-b"><span class="a v io" style="--d:0.10s;--t:1.10s">12 unread</span><span class="a io" style="--d:1.10s;--t:1.20s">58 unread</span><span class="a in" style="--d:2.20s">136 unread</span></span></div><div class="ib-list"><div class="a drop ib-n" style="--d:0.15s;--t:0.30s"><span class="ib-s">Newsletter</span>This week in retail</div><div class="a drop ib-n" style="--d:0.41s;--t:0.30s"><span class="ib-s">Store</span>20% off this weekend</div><div class="a drop ib-n" style="--d:0.67s;--t:0.30s"><span class="ib-s">Shipping</span>Your order is on the way</div><div class="a drop ib-n" style="--d:0.93s;--t:0.30s"><span class="ib-s">Client</span>Question about Friday</div><div class="a drop ib-n" style="--d:1.19s;--t:0.30s"><span class="ib-s">Calendar</span>Event updated</div><div class="a drop ib-n" style="--d:1.45s;--t:0.30s"><span class="ib-s">Social</span>3 new followers</div><div class="a drop ib-n" style="--d:1.71s;--t:0.30s"><span class="ib-s">Vendor C</span>Invoice 0193, $1,320</div><div class="a drop ib-n" style="--d:1.97s;--t:0.30s"><span class="ib-s">Newsletter</span>Weekly digest</div><div class="a drop ib-n" style="--d:2.23s;--t:0.30s"><span class="ib-s">Store</span>Last chance</div><div class="a drop ib-n" style="--d:2.49s;--t:0.30s"><span class="ib-s">Bank</span>Payment sent, $1,320</div><div class="a drop ib-n" style="--d:2.75s;--t:0.30s"><span class="ib-s">App</span>Your weekly summary</div><div class="a drop ib-n" style="--d:3.01s;--t:0.30s"><span class="ib-s">Contractor</span>Schedule for next week</div></div></div><div class="ib-pane"><div class="ib-hd"><span>With triage</span><span class="swap ib-b"><span class="a v io" style="--d:0.10s;--t:1.30s">0 alerts</span><span class="a io" style="--d:1.30s;--t:1.50s">1 alert</span><span class="a in" style="--d:2.70s">2 alerts</span></span></div><div class="ib-list ib-calm"><div class="a drop ib-n ib-imp" style="--d:1.30s"><span class="ib-s">Client</span>Question about Friday<span class="chip flag">Reply today</span></div><div class="a drop ib-n ib-imp" style="--d:2.70s"><span class="ib-s">Bank</span>Payment sent, $1,320<span class="chip ok">Invoice 0193 marked paid</span></div></div><p class="ib-rh">Sorted by rules</p><div class="ib-c"><span>Reply needed <em>alerts you</em></span><i class="ib-t"><i class="a gx ib-hot" style="--d:0.40s;--t:2.6s;width:3%"></i></i><span class="a in ib-k" style="--d:3.00s">2</span></div><div class="ib-c"><span>Invoices</span><i class="ib-t"><i class="a gx" style="--d:0.55s;--t:2.6s;width:3%"></i></i><span class="a in ib-k" style="--d:3.00s">2</span></div><div class="ib-c"><span>FYI</span><i class="ib-t"><i class="a gx" style="--d:0.70s;--t:2.6s;width:6%"></i></i><span class="a in ib-k" style="--d:3.00s">6</span></div><div class="ib-c"><span>Notifications</span><i class="ib-t"><i class="a gx" style="--d:0.85s;--t:2.6s;width:33%"></i></i><span class="a in ib-k" style="--d:3.00s">31</span></div><div class="ib-c"><span>Marketing</span><i class="ib-t"><i class="a gx" style="--d:1.00s;--t:2.6s;width:100%"></i></i><span class="a in ib-k" style="--d:3.00s">95</span></div></div></div><p class="a in ib-f" style="--d:3.40s">Same 136 emails. Two alerts. Everything else filed where it belongs.</p></div></figure>
+    </div>
+  </article>
+
+  <article class="case" id="payables">
+    <header class="wl"><span class="n">04</span><h3>Automated 26-week payables forecast</h3><p class="where">Always running, always up to date</p></header>
+    <div class="body">
+      <p class="win">See cash 26 weeks ahead, spot financing needs and big expenses early, plan when to pay each bill, and never forget one.</p>
+      <div class="pwc">
+        <div><h4>The problem</h4><p>A company in the middle of a build-out pays designers, contractors, lawyers and suppliers. Bills arrive by email, and the founders need to see cash months ahead.</p></div>
+        <div><h4>What I built</h4><ul>
+          <li>An automatic run finds new invoices in email and drafts them into a payables ledger for approval.</li>
+          <li>It matches a QuickBooks export to mark what's been paid.</li>
+          <li>It refreshes a 26-week cash forecast and drafts a short update to the founders.</li>
+        </ul></div>
+        <div><h4>What changed</h4><p>The founders always have a current cash picture, see a low week coming early enough to line up financing, and plan when each bill gets paid so nothing is forgotten. Nothing is entered or paid without a person signing off.</p></div>
+      </div>
+      <figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the payables animation">Replay</button></figcaption><p class="vh">Four bills arrive by email and move across the board: drafted into the ledger, approved by a founder, then matched as paid in QuickBooks. As each bill is drafted, the 26-week cash forecast redraws, the bill is listed with its due week, and the lowest cash week updates, ending with week 13 as tight.</p><div class="stage" aria-hidden="true"><div class="pv2"><div class="pv-cols"><span>Email</span><span>Drafted</span><span>Approved</span><span>Paid</span></div><div class="pv-board"><div class="pv-lane"><span class="pv-it" style="--d:0.40s;--t:5.6s"><span class="pv-v">Vendor A, design</span><span class="pv-amt">$18,400</span></span></div><div class="pv-lane"><span class="pv-it" style="--d:1.70s;--t:5.6s"><span class="pv-v">Vendor B, millwork</span><span class="pv-amt">$9,250</span></span></div><div class="pv-lane"><span class="pv-it" style="--d:3.00s;--t:5.6s"><span class="pv-v">Vendor C, legal</span><span class="pv-amt">$3,600</span></span></div><div class="pv-lane"><span class="pv-it" style="--d:4.30s;--t:5.6s"><span class="pv-v">Vendor D, cleaning</span><span class="pv-amt">$640</span></span></div></div><div class="pv-fc"><div><p class="pv-h">26-week cash forecast <span>dashed: before these bills</span></p><svg viewBox="0 0 600 180" class="pv-svg"><line class="pv-min" x1="14" x2="586" y1="110.0" y2="110.0"/><text class="pv-lab" x="586" y="104.0" text-anchor="end">Minimum cash</text><path class="pv-base" d="M14.0 35.0 L36.9 37.4 L59.8 39.8 L82.6 42.1 L105.5 44.5 L128.4 46.9 L151.3 49.2 L174.2 51.6 L197.0 54.0 L219.9 56.4 L242.8 58.8 L265.7 61.1 L288.6 63.5 L311.4 25.9 L334.3 28.2 L357.2 30.6 L380.1 33.0 L403.0 35.4 L425.8 37.7 L448.7 40.1 L471.6 42.5 L494.5 44.9 L517.4 47.2 L540.2 49.6 L563.1 52.0 L586.0 54.4"/><path class="a v pre pv-ln" style="--d:1.63s;--t:0.50s" d="M14.0 35.0 L36.9 37.4 L59.8 39.8 L82.6 42.1 L105.5 44.5 L128.4 46.9 L151.3 49.2 L174.2 51.6 L197.0 54.0 L219.9 56.4 L242.8 58.8 L265.7 61.1 L288.6 63.5 L311.4 25.9 L334.3 28.2 L357.2 30.6 L380.1 33.0 L403.0 35.4 L425.8 37.7 L448.7 40.1 L471.6 42.5 L494.5 44.9 L517.4 47.2 L540.2 49.6 L563.1 52.0 L586.0 54.4"/><path class="a io pv-ln" style="--d:1.63s;--t:1.80s" d="M14.0 35.0 L36.9 37.4 L59.8 39.8 L82.6 42.1 L105.5 44.5 L128.4 46.9 L151.3 79.2 L174.2 81.5 L197.0 83.9 L219.9 86.3 L242.8 88.7 L265.7 91.0 L288.6 93.4 L311.4 55.8 L334.3 58.1 L357.2 60.5 L380.1 62.9 L403.0 65.3 L425.8 67.6 L448.7 70.0 L471.6 72.4 L494.5 74.8 L517.4 77.2 L540.2 79.5 L563.1 81.9 L586.0 84.3"/><path class="a io pv-ln" style="--d:2.93s;--t:1.80s" d="M14.0 35.0 L36.9 37.4 L59.8 39.8 L82.6 42.1 L105.5 59.5 L128.4 61.9 L151.3 94.2 L174.2 96.6 L197.0 98.9 L219.9 101.3 L242.8 103.7 L265.7 106.1 L288.6 108.4 L311.4 70.8 L334.3 73.2 L357.2 75.6 L380.1 77.9 L403.0 80.3 L425.8 82.7 L448.7 85.1 L471.6 87.4 L494.5 89.8 L517.4 92.2 L540.2 94.6 L563.1 96.9 L586.0 99.3"/><path class="a io pv-ln" style="--d:4.23s;--t:1.80s" d="M14.0 35.0 L36.9 37.4 L59.8 39.8 L82.6 48.0 L105.5 65.4 L128.4 67.8 L151.3 100.0 L174.2 102.4 L197.0 104.8 L219.9 107.2 L242.8 109.5 L265.7 111.9 L288.6 114.3 L311.4 76.7 L334.3 79.0 L357.2 81.4 L380.1 83.8 L403.0 86.2 L425.8 88.5 L448.7 90.9 L471.6 93.3 L494.5 95.7 L517.4 98.0 L540.2 100.4 L563.1 102.8 L586.0 105.2"/><path class="a in pv-ln" style="--d:5.53s;--t:0.50s" d="M14.0 35.0 L36.9 37.4 L59.8 40.8 L82.6 49.0 L105.5 66.4 L128.4 68.8 L151.3 101.1 L174.2 103.4 L197.0 105.8 L219.9 108.2 L242.8 110.6 L265.7 112.9 L288.6 115.3 L311.4 77.7 L334.3 80.1 L357.2 82.4 L380.1 84.8 L403.0 87.2 L425.8 89.6 L448.7 91.9 L471.6 94.3 L494.5 96.7 L517.4 99.1 L540.2 101.4 L563.1 103.8 L586.0 106.2"/><line class="a in pv-tick" style="--d:1.63s" x1="151.3" x2="151.3" y1="152" y2="162"/><line class="a in pv-tick" style="--d:2.93s" x1="105.5" x2="105.5" y1="152" y2="162"/><line class="a in pv-tick" style="--d:4.23s" x1="82.6" x2="82.6" y1="152" y2="162"/><line class="a in pv-tick" style="--d:5.53s" x1="59.8" x2="59.8" y1="152" y2="162"/><circle class="a pop pv-dot" style="--d:6.13s" cx="288.6" cy="115.3" r="4"/><text class="a in pv-lab pv-warn" style="--d:6.23s" x="288.6" y="133.3" text-anchor="middle">Week 13 is tight</text><text class="pv-lab" x="14" y="178">Week 1</text><text class="pv-lab" x="586" y="178" text-anchor="end">Week 26</text></svg></div><div class="pv-side"><p class="pv-k">Lowest cash week</p><p class="pv-lo swap"><span class="a v io" style="--d:0.10s;--t:1.83s">$116k in week 13</span><span class="a io" style="--d:1.63s;--t:1.50s">$80k in week 13</span><span class="a io" style="--d:2.93s;--t:1.50s">$62k in week 13</span><span class="a io" style="--d:4.23s;--t:1.50s">$55k in week 13</span><span class="a in" style="--d:5.53s">$54k in week 13</span></p><p class="pv-k">Bills added to the forecast</p><ul class="pv-add"><li class="a in" style="--d:1.63s"><span>Vendor A, week 7</span><span>−$18,400</span></li><li class="a in" style="--d:2.93s"><span>Vendor B, week 5</span><span>−$9,250</span></li><li class="a in" style="--d:4.23s"><span>Vendor C, week 4</span><span>−$3,600</span></li><li class="a in" style="--d:5.53s"><span>Vendor D, week 3</span><span>−$640</span></li></ul></div></div><p class="a in pv-note" style="--d:9.90s">Forecast redrawn after every bill, and an update drafted to the founders</p></div></div></figure>
+    </div>
+  </article>
+
+  <article class="case" id="close">
+    <header class="wl"><span class="n">05</span><h3>Month-end close in QuickBooks</h3><p class="where">Fully automated, every month</p><p class="safe">Starts by itself on the 1st of every month.</p></header>
+    <div class="body">
+      <p class="win">Every month the close runs by itself: bills are found, matched and coded automatically, and the owner only answers the real questions.</p>
+      <div class="pwc">
+        <div><h4>The problem</h4><p>Bookkeeping for a small company means chasing bills across months of email and coding hundreds of card and bank lines by hand.</p></div>
+        <div><h4>What I built</h4><ul>
+          <li>An agent runs automatically each month. It sweeps 120 days of email for vendor bills, checks them against QuickBooks and the ledger, and lists what's missing.</li>
+          <li>Transactions are coded automatically: each bank or card line gets an account, and only the unclear ones become a plain question for the owner.</li>
+        </ul></div>
+        <div><h4>What changed</h4><p>No one starts the close or keys in bills by hand. It arrives done and checked, and bills counted twice get caught before the books close.</p></div>
+      </div>
+      <figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the month-end close animation">Replay</button></figcaption><p class="vh">Bills found in email are checked against QuickBooks one by one: ones already entered are ticked off, a duplicate is pulled aside, new ones are coded to an account, and one question is left for the owner.</p><div class="stage" aria-hidden="true"><div class="cl"><p class="cl-run a in" style="--d:0s"><span class="cl-dot"></span>Automatic run, 1st of the month, 6:00 AM. No one had to start it.</p><div class="cl-top"><span class="a in" style="--d:0.1s">64 bills found in email</span><span class="a in" style="--d:3.0s">52 already in QuickBooks</span><span class="a in" style="--d:3.15s">9 ready to enter</span><span class="a in cl-bad" style="--d:3.3s">3 possible duplicates</span></div><div class="cl-led"><div class="a v dim cl-row" style="--d:0.65s"><span class="cl-box"><i class="a pop cl-tq" style="--d:0.5s"></i></span><span class="cl-v">Vendor D, cleaning</span><span class="cl-a">$640</span><span class="cl-st"><span class="a in cl-s" style="--d:0.5s">In QuickBooks</span></span></div><div class="a v dim cl-row" style="--d:1.00s"><span class="cl-box"><i class="a pop cl-tq" style="--d:0.85s"></i></span><span class="cl-v">Vendor E, utilities</span><span class="cl-a">$1,180</span><span class="cl-st"><span class="a in cl-s" style="--d:0.85s">In QuickBooks</span></span></div><div class="cl-row" style="--d:1.35s"><span class="cl-box"><i class="a pop cl-tk" style="--d:1.2s"></i></span><span class="cl-v">Vendor F, software</span><span class="cl-a">$49</span><span class="cl-st"><span class="a in" style="--d:1.2s"><span class="chip ok">Ready</span><span class="cl-acct">Software subscriptions</span></span></span></div><div class="a v shove cl-row" style="--d:1.70s"><span class="cl-box"></span><span class="cl-v">Vendor D, cleaning</span><span class="cl-a">$640</span><span class="cl-st"><span class="a in" style="--d:1.55s"><span class="chip flag">Possible duplicate</span></span></span></div><div class="cl-row" style="--d:2.05s"><span class="cl-box"><i class="a pop cl-tk" style="--d:1.9s"></i></span><span class="cl-v">Vendor G, supplies</span><span class="cl-a">$312</span><span class="cl-st"><span class="a in" style="--d:1.9s"><span class="chip ok">Ready</span><span class="cl-acct">Supplies</span></span></span></div><div class="a v dim cl-row" style="--d:2.40s"><span class="cl-box"><i class="a pop cl-tq" style="--d:2.25s"></i></span><span class="cl-v">Vendor H, insurance</span><span class="cl-a">$2,050</span><span class="cl-st"><span class="a in cl-s" style="--d:2.25s">In QuickBooks</span></span></div></div><div class="a pop cl-q" style="--d:3.6s"><span class="cl-ql">Everything else is done. 1 question for you</span>An owner sent the company $3,000. Book it as a loan or as new capital?</div></div></div></figure>
+    </div>
+  </article>
+
+  <article class="case" id="truck">
+    <header class="wl"><span class="n">06</span><h3>Coffee and ice cream truck</h3><p class="where">A concept and brand made with a local NYC business</p></header>
+    <div class="body">
+      <p class="win">A landing page with an interactive 3D truck that shows how the business would work, and the story around it.</p>
+      <div class="pwc">
+        <div><h4>The idea</h4><p>A small coffee shop owner had the idea to build an ice cream truck for the summer and wanted to shape the concept and see how it would work.</p></div>
+        <div><h4>What I built</h4><ul>
+          <li>The brand, plus an interactive 3D model of the truck, built with Claude, that opens up and serves: coffee brewed and a cone scooped for a guest.</li>
+          <li>A landing page around it with a sample menu, the story, possible stops and a form to book the truck for events.</li>
+        </ul></div>
+      </div>
+      
+    </div>
+  </article>
+
+  <article class="case" id="einfalt">
+    <header class="wl"><span class="n">07</span><h3>Einfalt</h3><p class="where">Mortgage and car loan comparison for Iceland</p><p class="safe"><a href="https://einfalt.is" target="_blank" rel="noopener">einfalt.is</a></p></header>
+    <div class="body">
+      <p class="win">One simple page that compares Icelandic mortgages and car loans, with rates read from 20 lenders twice a day.</p>
+      <div class="pwc">
+        <div><h4>The problem</h4><p>Comparing loans in Iceland means checking every bank and lender one by one, and their rates, fees and terms keep changing.</p></div>
+        <div><h4>What I built</h4><ul>
+          <li>Rates from 20 lenders are read automatically twice a day, and fees, terms, links and new loan types are checked daily against each lender's own pages.</li>
+          <li>One row per lender: pick a rate to see the monthly payment and yearly cost for your own loan, or sort lenders by any loan type.</li>
+          <li>If a lender can't be read, its last good rates stay, and a big rate jump waits for approval before it shows.</li>
+        </ul></div>
+      </div>
+      <figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the Einfalt animation">Replay</button></figcaption><p class="vh">Rates from six sample lenders are read in, then sorted cheapest first with the monthly payment for a 40 million krona, 25-year loan. One lender whose rate jumped is held for approval.</p><div class="stage" aria-hidden="true"><div class="ef"><div class="ef-top"><span>Your loan: 40.000.000 kr over 25 years, non-indexed</span><span class="ef-k">Rates read twice a day</span></div><div class="ef-grid"><div class="ef-col"><p class="sf-h">Lenders, as read</p><div class="ef-list"><div class="ef-r a in" style="--d:0.25s"><span>Lender A</span><span class="ef-rd"><span class="a in" style="--d:0.55s">8.55%</span></span><span class="ef-t a in" style="--d:0.60s">Read 06:00</span></div><div class="ef-r a in" style="--d:0.55s"><span>Lender B</span><span class="ef-rd"><span class="a in" style="--d:0.85s">9.05%</span></span><span class="ef-t a in" style="--d:0.90s">Read 06:00</span></div><div class="ef-r a in" style="--d:0.85s"><span>Lender C</span><span class="ef-rd"><span class="a in" style="--d:1.15s">8.15%</span></span><span class="ef-t a in" style="--d:1.20s">Read 06:00</span></div><div class="ef-r a in" style="--d:1.15s"><span>Lender D</span><span class="ef-rd"><span class="a in" style="--d:1.45s">9.35%</span></span><span class="ef-t a in" style="--d:1.50s">Read 06:00</span></div><div class="ef-r a in" style="--d:1.45s"><span>Lender E</span><span class="ef-rd"><span class="a in" style="--d:1.75s">8.80%</span></span><span class="ef-t a in" style="--d:1.80s">Read 06:00</span></div><div class="ef-r a in" style="--d:1.75s"><span>Lender F</span><span class="ef-rd"><span class="a in" style="--d:2.05s">8.40%</span></span><span class="ef-t a in" style="--d:2.10s">Read 06:00</span></div></div></div><div class="ef-col"><p class="sf-h">Cheapest first, monthly payment</p><div class="ef-list"><div class="ef-r best a in" style="--d:3.40s"><span>Lender C</span><span>8.15%</span><span class="ef-m">312.712 kr</span></div><div class="ef-r a in" style="--d:3.58s"><span>Lender F</span><span>8.40%</span><span class="ef-m">319.400 kr</span></div><div class="ef-r a in" style="--d:3.76s"><span>Lender A</span><span>8.55%</span><span class="ef-m">323.440 kr</span></div><div class="ef-r a in" style="--d:3.94s"><span>Lender E</span><span>8.80%</span><span class="ef-m">330.217 kr</span></div><div class="ef-r a in" style="--d:4.12s"><span>Lender B</span><span>9.05%</span><span class="ef-m">337.049 kr</span></div><div class="ef-r a in" style="--d:4.30s"><span>Lender D <em>Moved 1.8 points: held for approval</em></span><span>9.35%</span><span class="ef-m">345.317 kr</span></div></div><p class="ef-note a in" style="--d:4.8s">A big jump in a lender’s rate waits for a person to approve it.</p></div></div></div></div></figure>
+    </div>
+  </article>
+
+</div></section>
+
+<section class="sec wall" id="personal"><div class="wrap">
+  <div class="sec-head sec-r"><span class="no">02</span><div><h2>Personal projects</h2><p class="intro">Evenings and weekends.</p></div></div>
+  <div class="proj">
+    <article id="p-games"><b>Christmas video games</b><span class="what">Made for my nephews</span><p>Custom video games I made for my nephews for Christmas, starring them and the rest of the family.</p><figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the Christmas games animation">Replay</button></figcaption><p class="vh">A small pixel-style level: the family characters run along the snow, jump over presents and collect stars.</p><div class="stage" aria-hidden="true"><div class="gm"><div class="gm-top"><span>Level 1</span><span>Stars <b class="cnt" data-seg="0,0;1.6,1;3.2,2;4.8,3" data-fmt="n">0</b></span></div><div class="gm-world"><div class="gm-snow"></div><i class="gm-star" style="left:22%;--s:1.4s"></i><i class="gm-star" style="left:48%;--s:3.0s"></i><i class="gm-star" style="left:75%;--s:4.6s"></i><i class="gm-gift" style="left:34%"></i><i class="gm-gift" style="left:62%"></i><i class="gm-gift" style="left:88%"></i><span class="gm-p g1" style="--o:0.0s"><i class="gm-hd"></i><i class="gm-bd"></i><em>Nephew 1</em></span><span class="gm-p g2" style="--o:0.5s"><i class="gm-hd"></i><i class="gm-bd"></i><em>Nephew 2</em></span><span class="gm-p g3" style="--o:1.0s"><i class="gm-hd"></i><i class="gm-bd"></i><em>Uncle</em></span><div class="gm-floor"></div></div><p class="gm-k a in" style="--d:6.2s">Everyone in the family is a character.</p></div></div></figure></article>
+    <article id="p-sous"><b>Sous</b><span class="what">Cooking, by voice</span><p>An AI cooking companion that guides you through a recipe by voice and teaches as you cook.</p><figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the Sous animation">Replay</button></figcaption><p class="vh">A recipe card advances step by step: you ask what's next out loud, Sous reads the next step and explains why it matters.</p><div class="stage" aria-hidden="true"><div class="so"><div class="so-card"><span class="so-t">Pan-seared chicken</span><ol class="so-steps"><i class="v so-hl"></i><li><span class="a pop so-ck" style="--d:0.8s">✓</span>Pat dry</li><li><span class="a pop so-ck" style="--d:2.0s">✓</span>Season both sides</li><li>Sear 4 minutes a side</li><li>Rest 5 minutes</li></ol></div><div class="so-say"><span class="a in so-you" style="--d:1.4s">“What's next?”</span><span class="a in so-me" style="--d:2.6s">Sear it 4 minutes a side.</span><span class="a in so-me" style="--d:3.4s">Searing first browns the outside and builds flavor.</span></div></div></div></figure></article>
+    <article id="p-books"><b>Kids' books</b><span class="what">Write and illustrate</span><p>A tool that writes and illustrates a children's book from a few details about the child.</p><figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the children's book animation">Replay</button></figcaption><p class="vh">A few details about the child become a story, then each page turns from text to illustration, until the finished book is ready to print.</p><div class="stage" aria-hidden="true"><div class="kb"><div class="kb-in"><span class="a in chip" style="--d:0.1s">Age 5</span><span class="a in chip" style="--d:0.3s">Loves whales</span><span class="a in chip" style="--d:0.5s">Bedtime story</span></div><div class="kb-book"><div class="kb-pg kb-l"><i class="a gx" style="--d:0.8s;--t:0.35s;width:92%"></i><i class="a gx" style="--d:0.95s;--t:0.35s;width:78%"></i><i class="a gx" style="--d:1.1s;--t:0.35s;width:86%"></i><i class="a gx" style="--d:1.25s;--t:0.35s;width:60%"></i><i class="a gx" style="--d:1.4s;--t:0.35s;width:82%"></i></div><div class="kb-pg kb-r"><svg viewBox="0 0 100 80"><circle class="a draw" style="--d:2.9s;--t:.6s" pathLength="1" cx="80" cy="16" r="7"/><path class="a draw" style="--d:3.1s;--t:.7s" pathLength="1" d="M4 64 Q14 58 24 64 T44 64 T64 64 T84 64 T96 62"/><path class="a draw" style="--d:3.4s;--t:.9s" pathLength="1" d="M18 52 C22 38 46 34 62 42 C70 46 74 44 82 36 C82 46 78 50 72 53 C64 60 38 62 18 52 Z"/><path class="a draw" style="--d:4.1s;--t:.5s" pathLength="1" d="M42 36 C41 28 37 24 33 22 M42 36 C43 28 47 24 51 22"/><circle class="a pop kb-eye" style="--d:4.2s" cx="30" cy="47" r="1.6"/></svg></div><div class="v kb-turn"><i class="a gx" style="--d:1.4s;--t:0.35s;width:88%"></i><i class="a gx" style="--d:1.55s;--t:0.35s;width:70%"></i><i class="a gx" style="--d:1.7s;--t:0.35s;width:84%"></i><i class="a gx" style="--d:1.85s;--t:0.35s;width:64%"></i></div></div><span class="a in kb-done" style="--d:4.6s">12 pages, ready to print</span></div></div></figure></article>
+    <article id="p-habits"><b>Habits</b><span class="what">A habit-building app</span><p>Pick a few small daily habits, check them off, and keep the streak going.</p><figure class="flow"><figcaption><span class="ft">How it works</span><span class="sd">Sample data</span><button class="replay" type="button" aria-label="Replay the habit app animation">Replay</button></figcaption><p class="vh">Three small daily habits get checked off one by one, today's square on the streak calendar fills in, and the streak reaches 12 days.</p><div class="stage" aria-hidden="true"><div class="hb"><ul class="hb-list"><li><span class="hb-box"><i class="a pop" style="--d:0.60s"></i></span>Read 10 pages</li><li><span class="hb-box"><i class="a pop" style="--d:1.30s"></i></span>Walk 30 minutes</li><li><span class="hb-box"><i class="a pop" style="--d:2.00s"></i></span>Plank 1 minute</li></ul><div><div class="mh-cal"><span class="mh-d">M</span><span class="mh-d">T</span><span class="mh-d">W</span><span class="mh-d">T</span><span class="mh-d">F</span><span class="mh-d">S</span><span class="mh-d">S</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="a pop on" style="--d:2.70s"></i><i></i><i></i></div><p class="mh-s"><span class="swap"><span class="a v io" style="--d:0.10s;--t:2.80s">11 days in a row</span><span class="a in" style="--d:2.90s">12 days in a row</span></span></p></div></div></div></figure></article>
+    <article id="p-grain"><b>Grain study</b><span class="what">A live shader you can play with</span><p>A slowly drifting grain gradient, written as a WebGL shader and drawn live in your browser. Change the palette, grain, speed, warp and zoom.</p><div class="plate"><div class="art"><div class="fallback" aria-hidden="true"></div><canvas id="bg" aria-hidden="true"></canvas></div></div><div class="gs-ctl"><div class="gs-pal" role="group" aria-label="Palette"><button type="button" class="gs-sw" data-i="0" aria-label="Glacier" aria-pressed="true" title="Glacier" style="background:linear-gradient(135deg,#081a2b,#1f7fa3,#9fdbe6)"></button><button type="button" class="gs-sw" data-i="1" aria-label="Ultraviolet" aria-pressed="false" title="Ultraviolet" style="background:linear-gradient(135deg,#25105c,#e33d86,#ff6a1a)"></button><button type="button" class="gs-sw" data-i="2" aria-label="Sodium" aria-pressed="false" title="Sodium" style="background:linear-gradient(135deg,#0a3438,#d9531a,#ff9a3a)"></button><button type="button" class="gs-sw" data-i="3" aria-label="Ember" aria-pressed="false" title="Ember" style="background:linear-gradient(135deg,#2a0a04,#ff5a1a,#ffb15c)"></button><button type="button" class="gs-sw" data-i="4" aria-label="Afterhours" aria-pressed="false" title="Afterhours" style="background:linear-gradient(135deg,#3a0a34,#ff5a1a,#ff9e4a)"></button><button type="button" class="gs-sw" data-i="5" aria-label="Smoke" aria-pressed="false" title="Smoke" style="background:linear-gradient(135deg,#110e0c,#b53a0c,#ff5a1a)"></button><button type="button" class="gs-sw" data-i="6" aria-label="Acid dawn" aria-pressed="false" title="Acid dawn" style="background:linear-gradient(135deg,#2a1806,#ff7a1a,#cfe83a)"></button><span class="gs-pn" id="gsName">Glacier</span></div><label class="gs-sl"><span>Grain</span><input type="range" id="gsGrain" min="0" max="0.3" step="0.01" value="0.09"></label><label class="gs-sl"><span>Speed</span><input type="range" id="gsSpeed" min="0" max="2" step="0.05" value="0.6"></label><label class="gs-sl"><span>Warp</span><input type="range" id="gsWarp" min="0.5" max="3.5" step="0.05" value="2"></label><label class="gs-sl"><span>Zoom</span><input type="range" id="gsScale" min="0.4" max="2" step="0.05" value="0.85"></label><label class="gs-sl"><span>Darkness</span><input type="range" id="gsDark" min="0" max="1" step="0.05" value="0.3"></label><button type="button" class="gs-reset" id="gsReset">Reset</button></div></article>
+  </div>
+</div></section>
+
+<section class="sec" id="cv"><div class="wrap">
+  <div class="sec-head sec-r"><span class="no">03</span><div><h2>Experience</h2></div></div>
+  <div class="cv">
+    <figure class="photo has-img" id="photo"><img src="portrait.jpg" alt="Portrait of Alexander Breki Jónsson" width="640" height="800" loading="lazy" decoding="async"><figcaption>Alexander Breki Jónsson, Brooklyn</figcaption></figure>
+    <div>
+      <div class="job"><div class="when">2025 to now</div><div><b>SUND Social Club, co-founder and CFO</b><p>I co-founded a Nordic bathhouse and wellness company with a Brooklyn flagship. I lead finance, development and purchasing, structured the capital plan for the flagship, and lead the design and construction team from concept to permits.</p></div></div>
+      <div class="job"><div class="when">2021 to 2025</div><div><b>Simon-Kucher, consultant to manager</b><p>Promoted twice in four years. Led client teams on pricing and growth across technology, gaming, insurance, logistics and consumer companies, from pricing redesigns to digital conversion.</p></div></div>
+      <div class="job"><div class="when">2018 to 2021</div><div><b>Car dealer group in Iceland, data analyst to product manager</b><p>Led the dealer's digital transformation, building its data infrastructure and customer-retention systems.</p></div></div>
+      <div class="job"><div class="when">2019 to 2020</div><div><b>Marel, market intelligence analyst</b><p>Market sizing, competitive intelligence and acquisition analysis for the strategy team.</p></div></div>
+      <div class="job"><div class="when">Education</div><div><b>Columbia University, MS Management Science and Engineering</b><p>Focused on data science, with a graduate fellowship. Before that, a BS in Industrial Engineering from the University of Iceland, with first-class distinction.</p></div></div>
+      <div class="job hl"><div class="when">AI</div><div><b>Claude, Claude Code, OpenAI and other AI tools</b><p>I build agents, automations, websites, demos and 3D models with Claude and Claude Code, use OpenAI models, and pick smaller, faster models for simple sorting jobs. Everything on this page was built this way.</p></div></div>
+      <div class="job hl"><div class="when">Data</div><div><b>Data science, Python and SQL</b><p>Data science at Columbia, and years of data work before that: building a car dealer's data infrastructure, market sizing and forecasting. I use Power BI, Excel and QuickBooks day to day.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Alexander Breki Jónsson, Brooklyn</span>
+  <span>Set in Libre Franklin and IBM Plex Mono</span>
+</div></footer>
+
+<script>
+{
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  /* figures play once when scrolled into view; Replay restarts */
+  const flows=[...document.querySelectorAll(".flow")];
+  const fmt=(el,v)=>{const k=el.dataset.fmt;v=Math.round(v);el.textContent=k==="km"?v.toLocaleString("en-US")+" km":k==="n"?String(v):v+(v===1?" month":" months");};
+  const segOf=el=>el.dataset.seg.split(";").map(s=>s.split(",").map(Number));
+  const valAt=(sg,t)=>{if(t<=sg[0][0])return sg[0][1];for(let i=1;i<sg.length;i++){if(t<=sg[i][0]){const[a,b]=[sg[i-1],sg[i]];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}}return sg[sg.length-1][1];};
+  const runCounters=f=>{const els=[...f.querySelectorAll(".cnt")];if(!els.length)return;const t0=performance.now();const id=(f._cid||0)+1;f._cid=id;
+    const tick=now=>{if(f._cid!==id)return;const t=(now-t0)/1000;let more=false;els.forEach(el=>{const sg=segOf(el);fmt(el,valAt(sg,t));if(t<sg[sg.length-1][0])more=true;});if(more)requestAnimationFrame(tick);};requestAnimationFrame(tick);};
+  const finalCounters=f=>f.querySelectorAll(".cnt").forEach(el=>{const sg=segOf(el);fmt(el,sg[sg.length-1][1]);});
+  const playFlow=f=>{f.classList.remove("play","done");void f.offsetWidth;f.classList.add("play");runCounters(f);
+    f.querySelectorAll("animateMotion").forEach(a=>{try{a.endElement();a.beginElementAt(-parseFloat(a.dataset.off||0));}catch(e){}});};
+  if(reduce||!("IntersectionObserver" in window)){flows.forEach(f=>{f.classList.add("done");finalCounters(f);});}
+  else{
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const need=Math.min(.6,.6*innerHeight/Math.max(1,e.boundingClientRect.height));if(e.intersectionRatio>=need){playFlow(e.target);io.unobserve(e.target);}}),{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
+    flows.forEach(f=>io.observe(f));
+  }
+  flows.forEach(f=>{const b=f.querySelector(".replay");if(!b)return;if(reduce){b.hidden=true;return;}b.addEventListener("click",()=>playFlow(f));});
+
+  /* the plate: grain gradient with controls */
+  const PALS=[["Glacier", ["#03060a", "#081a2b", "#0f3f63", "#1f7fa3", "#9fdbe6"], 2.0, 0.85], ["Ultraviolet", ["#07051a", "#25105c", "#6d2fc8", "#e33d86", "#ff6a1a"], 2.0, 0.85], ["Sodium", ["#040a0b", "#0a3438", "#127067", "#d9531a", "#ff9a3a"], 1.8, 0.9], ["Ember", ["#090605", "#2a0a04", "#8f2408", "#ff5a1a", "#ffb15c"], 1.8, 0.85], ["Afterhours", ["#0c0510", "#3a0a34", "#a4165f", "#ff5a1a", "#ff9e4a"], 2.1, 0.8], ["Smoke", ["#080706", "#110e0c", "#2c1208", "#b53a0c", "#ff5a1a"], 1.6, 0.9], ["Acid dawn", ["#090905", "#2a1806", "#b8400e", "#ff7a1a", "#cfe83a"], 1.9, 0.85]];
+  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+  const cv=document.getElementById("bg");
+  const gl=cv.getContext("webgl",{antialias:false});
+  const ctl={pal:0,grain:.09,speed:.6,warp:2.0,scale:.85,dark:.3};
+  let draw=null, U=null;
+  if(gl){
+    const VS="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    const FS=`precision highp float;
+uniform vec2 u_res;uniform float u_t,u_g,u_warp,u_scale,u_grain,u_dark;uniform vec3 u_c[5];
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+  return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
+float fbm(vec2 p){float s=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<3;i++){s+=a*n(p);p=m*p;a*=.5;}return s;}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*u_res)/min(u_res.x,u_res.y)*u_scale; float t=u_t;
+  vec2 q=vec2(fbm(uv+vec2(0.,t*.05)),fbm(uv+vec2(5.2,1.3)-t*.04));
+  vec2 r=vec2(fbm(uv+u_warp*q+vec2(1.7,9.2)+t*.03),fbm(uv+u_warp*q+vec2(8.3,2.8)-t*.035));
+  float f=smoothstep(.22,.68,fbm(uv+u_warp*r));
+  vec3 c=mix(u_c[0],u_c[1],smoothstep(.0,.3,f)); c=mix(c,u_c[2],smoothstep(.25,.55,f));
+  c=mix(c,u_c[3],smoothstep(.5,.78,f)); c=mix(c,u_c[4],smoothstep(.78,1.,f));
+  vec2 v=gl_FragCoord.xy/u_res-.5;c*=1.-dot(v,v)*.6; c=pow(max(c,0.),vec3(1.+u_dark));
+  c+=(h(floor(gl_FragCoord.xy)+fract(u_g*.618)*517.)-.5)*u_grain; gl_FragColor=vec4(c,1.);}`;
+    const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;};
+    const vs=sh(gl.VERTEX_SHADER,VS), fs=sh(gl.FRAGMENT_SHADER,FS), pr=gl.createProgram();
+    if(vs&&fs){gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);}
+    if(vs&&fs&&gl.getProgramParameter(pr,gl.LINK_STATUS)){
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+      const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+      U={};["u_res","u_t","u_g","u_warp","u_scale","u_grain","u_dark","u_c"].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+      const resize=()=>{const d=Math.min(window.devicePixelRatio||1,1.5);const r=cv.getBoundingClientRect();const w=Math.max(1,Math.round(r.width*d)),hh=Math.max(1,Math.round(r.height*d));
+        if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh;gl.viewport(0,0,w,hh);}gl.uniform2f(U.u_res,cv.width,cv.height);};
+      let frame=0;
+      draw=(t)=>{resize();gl.uniform1f(U.u_grain,ctl.grain);gl.uniform1f(U.u_dark,ctl.dark);gl.uniform1f(U.u_warp,ctl.warp);gl.uniform1f(U.u_scale,ctl.scale);
+        gl.uniform3fv(U.u_c,new Float32Array(PALS[ctl.pal][1].map(hex).flat()));gl.uniform1f(U.u_t,t);gl.uniform1f(U.u_g,frame++);gl.drawArrays(gl.TRIANGLES,0,3);};
+    } else cv.style.display="none";
+  } else cv.style.display="none";
+
+  let running=false, visible=true, raf=0, last=0, tt=12;
+  const still=()=>draw&&draw(tt);
+  function loop(now){raf=requestAnimationFrame(loop);if(now-last<40)return;const dt=last?Math.min(now-last,100):40;last=now;tt+=dt/1000*ctl.speed;draw(tt);}
+  function play(){if(!draw)return;if(reduce){still();return;}if(!running&&visible&&!document.hidden){running=true;last=0;raf=requestAnimationFrame(loop);}}
+  function stop(){running=false;cancelAnimationFrame(raf);}
+  document.addEventListener("visibilitychange",()=>document.hidden?stop():play());
+  if("IntersectionObserver" in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;visible?play():stop();}).observe(cv);}
+  addEventListener("resize",()=>{if(!running)still();});
+  /* controls */
+  const fb=document.querySelector(".plate .fallback");
+  const nameEl=document.getElementById("gsName");
+  const sws=[...document.querySelectorAll(".gs-sw")];
+  const setPal=i=>{ctl.pal=i;ctl.warp=PALS[i][2];ctl.scale=PALS[i][3];document.getElementById("gsWarp").value=ctl.warp;document.getElementById("gsScale").value=ctl.scale;
+    sws.forEach((b,k)=>b.setAttribute("aria-pressed",k===i?"true":"false"));nameEl.textContent=PALS[i][0];
+    const c=PALS[i][1];fb.style.background=`radial-gradient(120% 80% at 30% 70%,${c[3]} 0%,transparent 55%),radial-gradient(90% 70% at 80% 20%,${c[2]} 0%,transparent 60%),${c[0]}`;if(!running)still();};
+  sws.forEach((b,k)=>b.addEventListener("click",()=>setPal(k)));
+  [["gsGrain","grain"],["gsSpeed","speed"],["gsWarp","warp"],["gsScale","scale"],["gsDark","dark"]].forEach(([id,k])=>{const el=document.getElementById(id);el.addEventListener("input",()=>{ctl[k]=parseFloat(el.value);if(!running)still();});});
+  document.getElementById("gsReset").addEventListener("click",()=>{ctl.grain=.09;ctl.speed=.6;ctl.dark=.3;document.getElementById("gsGrain").value=.09;document.getElementById("gsSpeed").value=.6;document.getElementById("gsDark").value=.3;setPal(0);});
+  play();
+}
+</script>
+
+<script>(()=>{if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target;f.classList.toggle('off',!e.isIntersecting);f.querySelectorAll('svg').forEach(v=>{try{e.isIntersecting?v.unpauseAnimations():v.pauseAnimations();}catch(_){}});}),{rootMargin:'120px'});document.querySelectorAll('.flow').forEach(f=>io.observe(f));}const m=()=>{document.querySelectorAll('.fleet').forEach(e=>e.style.setProperty('--fw',e.clientWidth+'px'));document.querySelectorAll('.dl-road').forEach(e=>{e.style.setProperty('--rw',e.clientWidth+'px');const sh=e.querySelector('.dl-shop'),c=e.querySelector('.dl-carw');if(sh&&c)e.style.setProperty('--park',Math.round(sh.offsetLeft+(sh.offsetWidth-c.offsetWidth)/2)+'px');});};m();addEventListener('resize',m);addEventListener('load',m);})();</script>
+</body>
+</html>
